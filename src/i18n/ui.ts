@@ -88,6 +88,13 @@ export const ui = {
     'form.email': 'Email',
     'form.message': 'Message',
     'form.submit': 'Send message',
+    'form.required': '(required)',
+    'contact.organisation': 'Organisation',
+    'contact.person': 'Contact person',
+    'contact.email': 'Email',
+    'contact.phone': 'Phone',
+    'contact.address': 'Address',
+    'contact.website': 'Website',
     'form.subject': 'New message from the EDU AI website',
     'footer.disclaimer':
       'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or {authority}. Neither the European Union nor the granting authority can be held responsible for them.',

@@ -256,6 +256,16 @@ select {
   color: var(--indigo);
 }
 
+.btn--primary {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background: var(--deep-sky);
+  color: var(--white);
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));

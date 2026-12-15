@@ -280,6 +280,31 @@ const capacityPage = defineCollection({
     }),
 });
 
+/** Editorial copy and contact details for the Contact page, keyed by language ("en"). */
+const contactPage = defineCollection({
+  loader: file('src/content/contact-page.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      header: pageHeader(image),
+      form: headingText.extend({ privacyNote: z.string() }),
+      coordinator: z.object({
+        heading: z.string(),
+        contactPerson: z.string(),
+        email: z.string(),
+        phone: z.string(),
+        address: z.string(),
+      }),
+      partners: headingText.extend({ linkLabel: z.string() }),
+      /** Social media profiles, e.g. { "label": "LinkedIn", "url": "https://…" }. Hidden while empty. */
+      social: z.object({
+        heading: z.string(),
+        links: z.array(z.object({ label: z.string(), url: z.url() })),
+      }),
+    }),
+});
+
 export const collections = {
   news,
   results,
@@ -295,4 +320,5 @@ export const collections = {
   pressPage,
   methodologyPage,
   capacityPage,
+  contactPage,
 };

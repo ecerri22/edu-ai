@@ -1,0 +1,33 @@
+{
+  "en": {
+    "title": "Contact",
+    "description": "[One-sentence description: how to contact the EDU AI project team, for search engines.]",
+    "header": {
+      "kicker": "Contact",
+      "heading": "Get in touch with the EDU AI team",
+      "text": "[Two sentences inviting schools, trainers, journalists and policy makers to get in touch.]",
+      "imagePlaceholder": "Photo: the project team"
+    },
+    "form": {
+      "heading": "Send us a message",
+      "text": "[One sentence: the coordinator answers within a few working days. Add your email if you would like a reply.]",
+      "privacyNote": "We only use your details to answer your message."
+    },
+    "coordinator": {
+      "heading": "Project coordinator",
+      "contactPerson": "[Name, role]",
+      "email": "[email@example.org]",
+      "phone": "[+00 000 000 000]",
+      "address": "[Street, postcode, city, country]"
+    },
+    "partners": {
+      "heading": "Contacts in each country",
+      "text": "[One sentence: for questions about activities in a country, contact the partner there.]",
+      "linkLabel": "More about the partners"
+    },
+    "social": {
+      "heading": "Follow EDU AI",
+      "links": []
+    }
+  }
+}

@@ -1,22 +1,27 @@
 ---
-/** Grey "at a glance" panel: a heading and a list of label/value pairs. */
+/**
+ * Grey "at a glance" panel: a heading and a list of label/value pairs.
+ * A value can carry a link (e.g. mailto:); it is shown as plain text while
+ * the value is still a [placeholder].
+ */
 interface Props {
   heading: string;
   headingId: string;
-  facts: [label: string, value: string][];
+  facts: [label: string, value: string, href?: string][];
 }
 
 const { heading, headingId, facts } = Astro.props;
+const isPlaceholder = (value: string) => value.includes('[');
 ---
 
 <aside class="facts-panel" aria-labelledby={headingId}>
   <h2 id={headingId}>{heading}</h2>
   <dl>
     {
-      facts.map(([label, value]) => (
+      facts.map(([label, value, href]) => (
         <div class="fact">
           <dt>{label}</dt>
-          <dd>{value}</dd>
+          <dd>{href && !isPlaceholder(value) ? <a href={href}>{value}</a> : value}</dd>
         </div>
       ))
     }
@@ -48,6 +53,10 @@ const { heading, headingId, facts } = Astro.props;
   }
   dd {
     font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  dd a {
+    color: var(--deep-sky);
   }
   @media (max-width: 720px) {
     .facts-panel {

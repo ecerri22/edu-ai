@@ -3,20 +3,27 @@
  * Contact form posted to Web3Forms (static form service, no backend).
  * Set PUBLIC_WEB3FORMS_KEY in .env locally and in the Cloudflare Pages
  * environment variables. See .env.example.
+ *
+ * `variant="dark"` sits on the indigo footer; `variant="light"` on white pages.
+ * `idPrefix` keeps field ids unique if a page shows more than one form.
  */
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
+  variant?: 'dark' | 'light';
+  idPrefix?: string;
+  /** Rows of the message box. */
+  rows?: number;
 }
 
-const { lang } = Astro.props;
+const { lang, variant = 'dark', idPrefix = 'contact', rows = 4 } = Astro.props;
 const t = useTranslations(lang);
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
-const id = 'contact';
+const id = idPrefix;
 ---
 
-<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+<form class:list={['contact-form', `contact-form--${variant}`]} action="https://api.web3forms.com/submit" method="POST">
   <input type="hidden" name="access_key" value={accessKey} />
   <input type="hidden" name="subject" value={t('form.subject')} />
   <input type="hidden" name="from_name" value={t('site.name')} />
@@ -32,18 +39,27 @@ const id = 'contact';
     <input id={`${id}-email`} name="email" type="email" autocomplete="email" />
   </div>
   <div class="field field--wide">
-    <label for={`${id}-message`}>{t('form.message')}</label>
-    <textarea id={`${id}-message`} name="message" rows="4" required></textarea>
+    <label for={`${id}-message`}>
+      {t('form.message')} <span class="required">{t('form.required')}</span>
+    </label>
+    <textarea id={`${id}-message`} name="message" rows={rows} required></textarea>
   </div>
-  <button type="submit" class="btn btn--light">{t('form.submit')}</button>
+  <button type="submit" class:list={['btn', variant === 'dark' ? 'btn--light' : 'btn--primary']}>
+    {t('form.submit')}
+  </button>
 </form>
 
 <style>
   .contact-form {
     flex: 1 1 480px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+  }
+  @media (max-width: 560px) {
+    .contact-form {
+      grid-template-columns: 1fr;
+    }
   }
   .field {
     display: flex;
@@ -56,12 +72,13 @@ const id = 'contact';
   label {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--white);
+  }
+  .required {
+    font-weight: 400;
   }
   input,
   textarea {
     width: 100%;
-    border: none;
     border-radius: 10px;
     padding: 0 14px;
     font-size: 1rem;
@@ -78,5 +95,33 @@ const id = 'contact';
   button {
     justify-self: start;
     padding-inline: 28px;
+  }
+
+  /* On the indigo footer */
+  .contact-form--dark label {
+    color: var(--white);
+  }
+  .contact-form--dark .required {
+    color: #c4c6ee;
+  }
+  .contact-form--dark input,
+  .contact-form--dark textarea {
+    border: none;
+  }
+
+  /* On white pages */
+  .contact-form--light label {
+    color: var(--ink);
+  }
+  .contact-form--light .required {
+    color: var(--muted-2);
+  }
+  .contact-form--light input,
+  .contact-form--light textarea {
+    border: 1.5px solid #8a90b0;
+  }
+  .contact-form--light input:hover,
+  .contact-form--light textarea:hover {
+    border-color: var(--indigo);
   }
 </style>

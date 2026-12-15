@@ -9,9 +9,11 @@ import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
+  /** Hide the contact form, e.g. on the Contact page, which has its own. */
+  showForm?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, showForm = true } = Astro.props;
 const t = useTranslations(lang);
 const project = (await getEntry('project', 'edu-ai'))!.data;
 const year = new Date().getFullYear();
@@ -19,16 +21,22 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container inner">
-    <div class="top">
+    <div class:list={['top', { 'top--compact': !showForm }]}>
       <div class="intro">
-        <h2>{t('footer.heading')}</h2>
-        <p>{t('footer.text')}</p>
+        {
+          showForm && (
+            <>
+              <h2>{t('footer.heading')}</h2>
+              <p>{t('footer.text')}</p>
+            </>
+          )
+        }
         <div class="brand">
           <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
           <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
         </div>
       </div>
-      <ContactForm lang={lang} />
+      {showForm && <ContactForm lang={lang} variant="dark" idPrefix="footer-contact" />}
     </div>
 
     <div class="funding">
@@ -61,6 +69,12 @@ const year = new Date().getFullYear();
     gap: 56px;
     padding-bottom: 56px;
     border-bottom: 1px solid #4b4fb0;
+  }
+  .top--compact {
+    padding-bottom: 40px;
+  }
+  .top--compact .brand {
+    margin-top: 0;
   }
   .intro {
     flex: 1 1 420px;
