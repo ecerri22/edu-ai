@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import treeWhite from '../assets/brand/tree-white.png';
+import wordmarkWhite from '../assets/brand/wordmark-white.png';
+import EuEmblem from './EuEmblem.astro';
+import ContactForm from './ContactForm.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const project = (await getEntry('project', 'edu-ai'))!.data;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="top">
+      <div class="intro">
+        <h2>{t('footer.heading')}</h2>
+        <p>{t('footer.text')}</p>
+        <div class="brand">
+          <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
+          <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
+        </div>
+      </div>
+      <ContactForm lang={lang} />
+    </div>
+
+    <div class="funding">
+      <EuEmblem variant="footer" lang={lang} />
+      <p class="disclaimer">{t('footer.disclaimer', { authority: project.grantingAuthority })}</p>
+    </div>
+
+    <div class="legal">
+      <span>{t('footer.copyright', { year, number: project.projectNumber })}</span>
+      <span class="legal-links">
+        <a href={localizePath('/privacy-policy/', lang)}>{t('footer.privacy')}</a>
+        <a href={localizePath('/cookie-policy/', lang)}>{t('footer.cookies')}</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--indigo);
+    color: #dcddf6;
+  }
+  .inner {
+    padding-top: 80px;
+    padding-bottom: 36px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid #4b4fb0;
+  }
+  .intro {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .intro p {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .brand img:first-child {
+    height: 48px;
+    width: auto;
+  }
+  .brand img:last-child {
+    height: 21px;
+    width: auto;
+  }
+
+  .funding {
+    padding-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+  }
+  .disclaimer {
+    flex: 1 1 520px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: #c4c6ee;
+  }
+
+  .legal {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+    color: #c4c6ee;
+  }
+  .legal-links {
+    display: flex;
+    gap: 20px;
+  }
+  .legal a {
+    color: #c4c6ee;
+  }
+  .legal a:hover {
+    color: var(--white);
+  }
+  .site-footer :focus-visible {
+    outline-color: #9fd8f5;
+  }
+
+  @media (max-width: 720px) {
+    .inner {
+      padding-top: 56px;
+    }
+    .top {
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+  }
+</style>

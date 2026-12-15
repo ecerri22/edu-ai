@@ -1,0 +1,89 @@
+---
+/**
+ * A photo, or a grey placeholder box (data-picture-slot) until a real image is
+ * added to the content. It fills its wrapper: the parent sizes and rounds the
+ * wrapper element (aspect-ratio, border-radius, overflow: hidden).
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image?: ImageMetadata;
+  alt?: string;
+  placeholder?: string;
+  /** Placeholder background, matching the design reference. */
+  tone?: 'sky' | 'pale' | 'grey' | 'light';
+  fit?: 'cover' | 'contain';
+  widths?: number[];
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const {
+  image,
+  alt = '',
+  placeholder = 'Photo',
+  tone = 'sky',
+  fit = 'cover',
+  widths = [480, 800, 1200],
+  sizes = '(max-width: 720px) 100vw, 50vw',
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      loading={loading}
+      class:list={['photo', `photo--${fit}`, className]}
+    />
+  ) : (
+    <div data-picture-slot={fit === 'contain' ? 'contain' : ''} class:list={['slot', `slot--${tone}`, className]}>
+      {placeholder}
+    </div>
+  )
+}
+
+<style>
+  .photo {
+    width: 100%;
+    height: 100%;
+  }
+  .photo--cover {
+    object-fit: cover;
+  }
+  .photo--contain {
+    object-fit: contain;
+  }
+  .slot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: #2c3352;
+  }
+  .slot--sky {
+    background: #c9dcea;
+  }
+  .slot--pale {
+    background: var(--pale-sky);
+  }
+  .slot--grey {
+    background: #dce6f0;
+  }
+  .slot--light {
+    background: var(--surface);
+    color: var(--muted-2);
+    font-size: 0.75rem;
+  }
+</style>

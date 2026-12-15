@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PhotoSlot from './PhotoSlot.astro';
+import { formatMonth } from '../lib/format';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'results'>;
+  lang?: Lang;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { entry, lang, headingLevel: Heading = 'h3' } = Astro.props;
+const t = useTranslations(lang);
+const { title, summary, available, cover, coverAlt, coverPlaceholder } = entry.data;
+---
+
+<article class="result-card">
+  <div class="media">
+    <PhotoSlot image={cover} alt={coverAlt} placeholder={coverPlaceholder} tone="pale" sizes="(max-width: 720px) 100vw, 420px" />
+  </div>
+  <Heading class="title">{title}</Heading>
+  <p class="summary">{summary} {t('results.available')} {formatMonth(available, lang)}.</p>
+</article>
+
+<style>
+  .result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .title {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  .summary {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+</style>

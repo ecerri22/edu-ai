@@ -1,0 +1,72 @@
+[
+  {
+    "id": "coordinator",
+    "name": "[Coordinator]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Project coordinator]",
+    "isCoordinator": true
+  },
+  {
+    "id": "partner-2",
+    "name": "[Partner 2]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Role in the project]",
+    "isCoordinator": false
+  },
+  {
+    "id": "partner-3",
+    "name": "[Partner 3]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Role in the project]",
+    "isCoordinator": false
+  },
+  {
+    "id": "partner-4",
+    "name": "[Partner 4]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Role in the project]",
+    "isCoordinator": false
+  },
+  {
+    "id": "partner-5",
+    "name": "[Partner 5]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Role in the project]",
+    "isCoordinator": false
+  },
+  {
+    "id": "partner-6",
+    "name": "[Partner 6]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Role in the project]",
+    "isCoordinator": false
+  },
+  {
+    "id": "partner-7",
+    "name": "[Partner 7]",
+    "country": "[Country]",
+    "type": "[Organisation type]",
+    "website": "",
+    "description": "[Short description of the organisation.]",
+    "role": "[Role in the project]",
+    "isCoordinator": false
+  }
+]

@@ -1,0 +1,46 @@
+---
+/**
+ * "Co-funded by the European Union" emblem. Placeholder box until the official
+ * emblem file is added: put it in src/assets/brand/ and import it here, e.g.
+ *   import emblem from '../assets/brand/eu-cofunded.png';
+ * then pass it to <Image src={emblem} alt={t('eu.emblem')} ... />.
+ */
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  variant?: 'header' | 'footer';
+  lang?: Lang;
+}
+
+const { variant = 'header', lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div data-picture-slot="contain" class:list={['emblem', `emblem--${variant}`]} role="img" aria-label={t('eu.emblem')}>
+  {variant === 'footer' ? 'Co-funded by the EU emblem' : 'Co-funded by the EU'}
+</div>
+
+<style>
+  .emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    color: var(--muted-2);
+    text-align: center;
+  }
+  .emblem--header {
+    width: 150px;
+    height: 40px;
+    background: #f1f5f9;
+    font-size: 0.6875rem;
+  }
+  .emblem--footer {
+    width: 240px;
+    max-width: 100%;
+    height: 56px;
+    background: var(--white);
+    border-radius: 8px;
+    font-size: 0.75rem;
+  }
+</style>

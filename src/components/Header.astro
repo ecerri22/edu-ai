@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import tree from '../assets/brand/tree.png';
+import wordmark from '../assets/brand/wordmark.png';
+import EuEmblem from './EuEmblem.astro';
+import { nav, localizePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const normalise = (path: string) => path.replace(/\/?$/, '/');
+const current = normalise(Astro.url.pathname);
+const isCurrent = (href: string) => {
+  const target = normalise(localizePath(href, lang));
+  return href === '/' ? current === target : current.startsWith(target);
+};
+---
+
+<header class="site-header container">
+  <a href={localizePath('/', lang)} class="brand" aria-label={t('header.home')}>
+    <Image src={tree} alt="" height={50} densities={[1, 2]} loading="eager" />
+    <Image src={wordmark} alt="" height={22} densities={[1, 2]} loading="eager" />
+  </a>
+
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </svg>
+    {t('header.menu')}
+  </button>
+
+  <nav id="site-nav" class="site-nav" aria-label={t('nav.label')}>
+    {
+      nav.map((item) => (
+        <a href={localizePath(item.href, lang)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {t(item.key)}
+        </a>
+      ))
+    }
+  </nav>
+
+  <EuEmblem variant="header" lang={lang} />
+</header>
+
+<script>
+  // Collapsible navigation on small screens. Without JS the full nav stays visible.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  if (header && toggle) {
+    toggle.hidden = false;
+    header.dataset.menu = 'closed';
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      header.dataset.menu = open ? 'closed' : 'open';
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+    padding-block: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+  .brand img:first-child {
+    height: 50px;
+    width: auto;
+  }
+  .brand img:last-child {
+    height: 22px;
+    width: auto;
+  }
+
+  .site-nav {
+    flex: 1 1 520px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .site-nav a {
+    padding: 10px 11px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-nav a:hover {
+    color: var(--deep-sky);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .site-nav a[aria-current='page'] {
+    color: var(--deep-sky);
+    font-weight: 600;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .site-header {
+      gap: 12px 16px;
+    }
+    .brand img:first-child {
+      height: 42px;
+    }
+    .brand img:last-child {
+      height: 19px;
+    }
+    .menu-toggle:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-left: auto;
+      padding: 0 16px;
+      border: 1.5px solid #c5cbe0;
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* The emblem moves onto its own row under the brand on small screens. */
+    .site-header :global(.emblem) {
+      order: 3;
+    }
+    .site-nav {
+      order: 4;
+      flex-basis: 100%;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .site-nav a {
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-header[data-menu='closed'] .site-nav {
+      display: none;
+    }
+  }
+</style>

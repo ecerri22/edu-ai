@@ -1,0 +1,34 @@
+{
+  "en": {
+    "intro": {
+      "heading": "A European partnership helping vocational schools teach with AI, and teach about it.",
+      "text": "[Short description of the project: the problem it answers, what the partners will build and who benefits.]",
+      "linkLabel": "More about the project"
+    },
+    "explainer": {
+      "heading": "What is AI in vocational education?",
+      "text": "[Plain explainer: how AI tools are already part of many trades and workplaces, and what that means for the way vocational schools train people.]",
+      "imagePlaceholder": "Photo: a learner working with an AI tool",
+      "points": [
+        { "icon": "teacher", "title": "Skilled, confident teachers", "text": "[How teachers and trainers will benefit.]" },
+        { "icon": "curriculum", "title": "Curricula that match the workplace", "text": "[How programmes will change.]" },
+        { "icon": "shield", "title": "Safe and fair use", "text": "[How ethics and data protection are covered.]" }
+      ]
+    },
+    "workPackages": { "heading": "Work packages", "linkLabel": "See all activities" },
+    "results": { "heading": "Results you will be able to use" },
+    "impact": {
+      "heading": "Expected impact",
+      "text": "[One sentence on the long-term change the partners want to see.]",
+      "items": [
+        "[More VET teachers using AI with confidence]",
+        "[AI skills built into partner curricula]",
+        "[Clear guidance on ethical use of AI]",
+        "[Stronger links between schools and employers]",
+        "[Open materials others can reuse]",
+        "[Recommendations for policy makers]"
+      ]
+    },
+    "news": { "heading": "News and events", "linkLabel": "All news" }
+  }
+}

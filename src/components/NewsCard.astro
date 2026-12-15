@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PhotoSlot from './PhotoSlot.astro';
+import { formatDate } from '../lib/format';
+import { localizePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+  lang?: Lang;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { entry, lang, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, date, image, imageAlt, imagePlaceholder } = entry.data;
+const href = localizePath(`/press/${entry.id}/`, lang);
+---
+
+<article class="news-card">
+  <div class="media">
+    <PhotoSlot image={image} alt={imageAlt} placeholder={imagePlaceholder} tone="grey" sizes="(max-width: 720px) 100vw, 420px" />
+  </div>
+  <p class="date">
+    {typeof date === 'string' ? date : <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>}
+  </p>
+  <Heading class="title"><a href={href}>{title}</a></Heading>
+</article>
+
+<style>
+  .news-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .media {
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .date {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--muted-2);
+  }
+  .title {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* Whole card is clickable; the link text stays the accessible name. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .title a:hover {
+    color: var(--deep-sky);
+    text-decoration: underline;
+  }
+  .news-card:hover .media {
+    opacity: 0.92;
+  }
+</style>
