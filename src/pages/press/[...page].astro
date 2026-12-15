@@ -1,0 +1,162 @@
+---
+/**
+ * Press listing, paginated: /press/, /press/2/, /press/3/ …
+ * Article pages live at /press/<slug>/ (src/pages/press/[id].astro), so news
+ * file names must not be plain numbers.
+ */
+import type { GetStaticPaths, Page } from 'astro';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getNews, NEWS_PAGE_SIZE } from '../../lib/news';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const news = await getNews('en');
+  return paginate(news, { pageSize: NEWS_PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<CollectionEntry<'news'>>;
+}
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+const { page } = Astro.props;
+const copy = (await getEntry('pressPage', lang))!.data;
+const isFirst = page.currentPage === 1;
+const pageVars = { current: page.currentPage, total: page.lastPage };
+const title = isFirst ? copy.title : `${copy.title}, ${t('press.pageTitle', pageVars)}`;
+---
+
+<BaseLayout lang={lang} title={title} description={copy.description}>
+  <PageHeader
+    kicker={copy.header.kicker}
+    heading={copy.header.heading}
+    text={copy.header.text}
+    image={copy.header.image}
+    imageAlt={copy.header.imageAlt}
+    imagePlaceholder={copy.header.imagePlaceholder}
+  />
+
+  <section class="news container" aria-labelledby="news-heading">
+    <div class="intro-row">
+      <h2 id="news-heading" class="section-title">
+        {copy.list.heading}
+        {!isFirst && <span class="visually-hidden">, {t('press.pageTitle', pageVars)}</span>}
+      </h2>
+      <p class="lead">{copy.list.text}</p>
+    </div>
+
+    {
+      page.data.length > 0 ? (
+        <ul class="news-grid">
+          {page.data.map((entry) => (
+            <li>
+              <NewsCard entry={entry} lang={lang} detailed />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty">{t('press.empty')}</p>
+      )
+    }
+
+    {
+      page.lastPage > 1 && (
+        <nav class="pagination" aria-label={t('press.pagination')}>
+          {page.url.prev ? (
+            <a href={page.url.prev} rel="prev">
+              <span aria-hidden="true">←</span> {t('press.prev')}
+            </a>
+          ) : (
+            <span />
+          )}
+          <span class="position">{t('press.pageOf', pageVars)}</span>
+          {page.url.next ? (
+            <a href={page.url.next} rel="next">
+              {t('press.next')} <span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .news {
+    padding-block: var(--section-space);
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 48px 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .empty {
+    padding: 32px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+
+  .pagination {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .pagination a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1.5px solid #c5cbe0;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pagination a:hover {
+    border-color: var(--indigo);
+    background: var(--indigo);
+    color: var(--white);
+  }
+  .pagination a[rel='prev'] {
+    justify-self: start;
+  }
+  .pagination a[rel='next'] {
+    grid-column: 3;
+    justify-self: end;
+  }
+  .position {
+    grid-column: 2;
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+
+  @media (max-width: 560px) {
+    .pagination {
+      grid-template-columns: 1fr 1fr;
+    }
+    .position {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      text-align: center;
+    }
+    .pagination a[rel='next'] {
+      grid-column: 2;
+    }
+  }
+</style>

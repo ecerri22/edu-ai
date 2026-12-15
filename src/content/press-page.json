@@ -1,0 +1,16 @@
+{
+  "en": {
+    "title": "Press",
+    "description": "[One-sentence description of EDU AI news and events for search engines.]",
+    "header": {
+      "kicker": "Press",
+      "heading": "News and events",
+      "text": "[Two sentences on what is published here: partner meetings, events, surveys and new results.]",
+      "imagePlaceholder": "Photo: EDU AI at an event"
+    },
+    "list": {
+      "heading": "Latest news",
+      "text": "[One sentence inviting journalists and schools to get in touch through the contact form.]"
+    }
+  }
+}

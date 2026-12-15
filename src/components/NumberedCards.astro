@@ -1,0 +1,71 @@
+---
+/**
+ * Ordered list of white cards with a big step number (01, 02 …).
+ * Meant for a pale sky section. `meta` is an optional small line, e.g. timing.
+ */
+interface Props {
+  items: { title: string; text: string; meta?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="numbered-cards">
+  {
+    items.map((item, i) => (
+      <li>
+        <span class="number" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <h3>{item.title}</h3>
+        {item.meta && <p class="meta">{item.meta}</p>}
+        <p class="text">{item.text}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .numbered-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+  .number {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--deep-sky);
+  }
+  h3 {
+    margin-top: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--deep-sky);
+  }
+  .text {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    li {
+      padding: 24px;
+    }
+  }
+</style>

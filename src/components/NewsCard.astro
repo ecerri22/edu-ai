@@ -1,17 +1,23 @@
 ---
+/**
+ * A news item linking to its article. The compact version (homepage) shows
+ * photo, date and title; the detailed version (Press listing) adds the
+ * category and summary.
+ */
 import type { CollectionEntry } from 'astro:content';
 import PhotoSlot from './PhotoSlot.astro';
-import { formatDate } from '../lib/format';
+import NewsMeta from './NewsMeta.astro';
 import { localizePath, type Lang } from '../i18n/ui';
 
 interface Props {
   entry: CollectionEntry<'news'>;
   lang?: Lang;
   headingLevel?: 'h2' | 'h3';
+  detailed?: boolean;
 }
 
-const { entry, lang, headingLevel: Heading = 'h3' } = Astro.props;
-const { title, date, image, imageAlt, imagePlaceholder } = entry.data;
+const { entry, lang, headingLevel: Heading = 'h3', detailed = false } = Astro.props;
+const { title, date, category, summary, image, imageAlt, imagePlaceholder } = entry.data;
 const href = localizePath(`/press/${entry.id}/`, lang);
 ---
 
@@ -19,10 +25,9 @@ const href = localizePath(`/press/${entry.id}/`, lang);
   <div class="media">
     <PhotoSlot image={image} alt={imageAlt} placeholder={imagePlaceholder} tone="grey" sizes="(max-width: 720px) 100vw, 420px" />
   </div>
-  <p class="date">
-    {typeof date === 'string' ? date : <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>}
-  </p>
+  <NewsMeta date={date} category={detailed ? category : undefined} lang={lang} />
   <Heading class="title"><a href={href}>{title}</a></Heading>
+  {detailed && <p class="summary">{summary}</p>}
 </article>
 
 <style>
@@ -36,11 +41,7 @@ const href = localizePath(`/press/${entry.id}/`, lang);
     aspect-ratio: 3 / 2;
     border-radius: var(--radius-md);
     overflow: hidden;
-  }
-  .date {
-    margin-top: 4px;
-    font-size: 0.875rem;
-    color: var(--muted-2);
+    margin-bottom: 4px;
   }
   .title {
     font-size: 1.375rem;
@@ -63,5 +64,10 @@ const href = localizePath(`/press/${entry.id}/`, lang);
   }
   .news-card:hover .media {
     opacity: 0.92;
+  }
+  .summary {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--muted);
   }
 </style>

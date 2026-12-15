@@ -193,10 +193,37 @@ select {
   }
 }
 
+/* Text column with a panel beside it (wraps below on small screens). */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 64px;
+  padding-block: var(--section-space);
+}
+.split-main {
+  flex: 1.3 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.split-main > .section-title {
+  margin-bottom: 4px;
+}
+.split-main > .lead {
+  max-width: 38em;
+}
+
 .lead {
   font-size: var(--fs-lead);
   line-height: 1.65;
   color: var(--muted);
+}
+
+/* Sentence under a .section-head (heading + link) row. */
+.section-lead {
+  max-width: 44em;
+  margin: -16px 0 32px;
 }
 
 .text-link {
@@ -233,4 +260,62 @@ select {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 28px;
+}
+
+/* Long-form Markdown text (news articles, policies). Keeps lines readable. */
+.prose {
+  max-width: 44rem;
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2,
+.prose h3 {
+  color: var(--ink);
+  line-height: 1.2;
+}
+.prose h2 {
+  margin-top: 1.8em;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.prose h3 {
+  margin-top: 1.5em;
+  font-size: 1.3125rem;
+  font-weight: 700;
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+.prose a {
+  color: var(--deep-sky);
+  font-weight: 500;
+}
+.prose strong {
+  color: var(--ink);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: 4px 0 4px 22px;
+  border-left: 4px solid var(--sky);
+  color: var(--ink);
+  font-weight: 500;
+}
+.prose img {
+  border-radius: var(--radius-md);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
 }

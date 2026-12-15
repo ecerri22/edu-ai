@@ -1,0 +1,40 @@
+---
+/** Date (and optional category) line for news cards and articles. */
+import { formatDate } from '../lib/format';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  date: Date | string;
+  category?: string;
+  lang?: Lang;
+  size?: 'small' | 'large';
+}
+
+const { date, category, lang, size = 'small' } = Astro.props;
+---
+
+<p class:list={['news-meta', `news-meta--${size}`]}>
+  {category && <span class="category">{category}</span>}
+  {typeof date === 'string' ? <span>{date}</span> : <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>}
+</p>
+
+<style>
+  .news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 0.875rem;
+    color: var(--muted-2);
+  }
+  .news-meta--large {
+    font-size: 0.9375rem;
+  }
+  .category {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--pale-sky);
+    color: var(--deep-sky);
+    font-weight: 600;
+  }
+</style>

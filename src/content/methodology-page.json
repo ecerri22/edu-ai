@@ -1,0 +1,56 @@
+{
+  "en": {
+    "title": "Research methodology",
+    "workPackage": "WP2",
+    "description": "[One-sentence description of how EDU AI researches the needs of vocational schools, for search engines.]",
+    "header": {
+      "kicker": "Research methodology",
+      "heading": "How we find out what vocational schools need",
+      "text": "[Two sentences on why the project starts with research and who is asked.]",
+      "imagePlaceholder": "Photo: a focus group with VET teachers"
+    },
+    "approach": {
+      "heading": "Our approach",
+      "paragraphs": [
+        "[What the research wants to find out: how AI is used in vocational education today and what teachers, trainers and learners need.]",
+        "[Why a mix of methods: published evidence, a survey for breadth and focus groups for depth.]",
+        "[How the findings shape the curriculum, toolkit and training in the later work packages.]"
+      ],
+      "factsHeading": "Research at a glance",
+      "facts": [
+        { "label": "Methods", "value": "[Desk research, online survey, focus groups]" },
+        { "label": "Participants", "value": "[000 teachers, trainers and learners]" },
+        { "label": "Data collection", "value": "[Month 2026 to Month 2026]" }
+      ]
+    },
+    "steps": {
+      "heading": "Research in four steps",
+      "text": "[One sentence: each step builds on the one before.]",
+      "items": [
+        { "title": "[Desk research]", "meta": "[Months 2 to 4]", "text": "[What is reviewed: policies, studies and existing training on AI in vocational education.]" },
+        { "title": "[Online survey]", "meta": "[Months 4 to 6]", "text": "[Who is surveyed, in which languages, and what the questions cover.]" },
+        { "title": "[Focus groups]", "meta": "[Months 6 to 8]", "text": "[How many groups, who takes part and what is discussed.]" },
+        { "title": "[Analysis and report]", "meta": "[Month 9]", "text": "[How the data is analysed and what the needs analysis report will contain.]" }
+      ]
+    },
+    "participants": {
+      "heading": "Who takes part",
+      "text": "[One sentence on how participants are found in each partner country.]"
+    },
+    "ethics": {
+      "heading": "Ethics and data protection",
+      "text": "[One sentence on the project's commitment to ethical research and the GDPR.]",
+      "points": [
+        { "icon": "consent", "title": "Informed consent", "text": "[How participants are informed and agree to take part.]" },
+        { "icon": "lock", "title": "Anonymous and secure data", "text": "[How answers are anonymised, stored and deleted.]" },
+        { "icon": "shield", "title": "GDPR compliance", "text": "[Which rules apply and who to contact about personal data.]" }
+      ]
+    },
+    "findings": {
+      "heading": "Research results",
+      "text": "[One sentence on what the findings will be used for.]",
+      "linkLabel": "See the research work package",
+      "empty": "The needs analysis report will be published here when it is ready."
+    }
+  }
+}

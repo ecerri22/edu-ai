@@ -7,6 +7,9 @@ import type { ImageFunction } from 'astro/content/config';
  * Dates may be a real date (2027-03-01) or a [placeholder] string until the
  * client sends real content. Helpers in src/lib/format.ts handle both.
  */
+/** Icon names available in src/components/IconList.astro */
+const iconName = z.enum(['teacher', 'curriculum', 'shield', 'consent', 'lock', 'people']);
+
 const dateOrPlaceholder = z.union([z.coerce.date(), z.string()]);
 
 const news = defineCollection({
@@ -121,7 +124,7 @@ const home = defineCollection({
         imagePlaceholder: z.string().optional(),
         points: z.array(
           z.object({
-            icon: z.enum(['teacher', 'curriculum', 'shield']),
+            icon: iconName,
             title: z.string(),
             text: z.string(),
           }),
@@ -210,6 +213,45 @@ const resultsPage = defineCollection({
     }),
 });
 
+/** Editorial copy for the Press page, keyed by language ("en"). */
+const pressPage = defineCollection({
+  loader: file('src/content/press-page.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      header: pageHeader(image),
+      list: headingText,
+    }),
+});
+
+/** Editorial copy for the Research methodology page, keyed by language ("en"). */
+const methodologyPage = defineCollection({
+  loader: file('src/content/methodology-page.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      /** The research work package: its months, lead and results are shown on the page. */
+      workPackage: z.string(),
+      description: z.string(),
+      header: pageHeader(image),
+      approach: z.object({
+        heading: z.string(),
+        paragraphs: z.array(z.string()),
+        factsHeading: z.string(),
+        facts: z.array(z.object({ label: z.string(), value: z.string() })),
+      }),
+      steps: headingText.extend({
+        items: z.array(z.object({ title: z.string(), meta: z.string().optional(), text: z.string() })),
+      }),
+      participants: headingText,
+      ethics: headingText.extend({
+        points: z.array(z.object({ icon: iconName, title: z.string(), text: z.string() })),
+      }),
+      findings: headingText.extend({ linkLabel: z.string(), empty: z.string() }),
+    }),
+});
+
 export const collections = {
   news,
   results,
@@ -222,4 +264,6 @@ export const collections = {
   partnersPage,
   activitiesPage,
   resultsPage,
+  pressPage,
+  methodologyPage,
 };

@@ -1,0 +1,148 @@
+---
+/** One news article at /press/<slug>/, from src/content/news/<slug>.md */
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import NewsMeta from '../../components/NewsMeta.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { localizePath, useTranslations, type Lang } from '../../i18n/ui';
+import { getNews } from '../../lib/news';
+
+export const getStaticPaths = (async () => {
+  const news = await getNews('en');
+  return news.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+const { entry } = Astro.props;
+const { title, date, category, summary, image, imageAlt, imagePlaceholder } = entry.data;
+const { Content } = await render(entry);
+const more = (await getNews(lang)).filter((item) => item.id !== entry.id).slice(0, 3);
+const backHref = localizePath('/press/', lang);
+---
+
+<BaseLayout lang={lang} title={title} description={summary}>
+  <article class="article">
+    <header class="container article-header">
+      <a class="back" href={backHref}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+        {t('press.back')}
+      </a>
+      <NewsMeta date={date} category={category} lang={lang} size="large" />
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+    </header>
+
+    <div class="container">
+      <div class="article-media">
+        <PhotoSlot
+          image={image}
+          alt={imageAlt}
+          placeholder={imagePlaceholder}
+          tone="grey"
+          widths={[640, 960, 1440, 1920]}
+          sizes="(max-width: 1100px) 100vw, 1040px"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="prose article-body">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="more" aria-labelledby="more-heading">
+        <div class="container more-inner">
+          <div class="section-head">
+            <h2 id="more-heading" class="section-title">
+              {t('press.more')}
+            </h2>
+            <a class="text-link" href={backHref}>
+              {t('press.back')}
+            </a>
+          </div>
+          <div class="card-grid">
+            {more.map((item) => (
+              <NewsCard entry={item} lang={lang} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .article {
+    padding-bottom: var(--section-space);
+  }
+  .article-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .article-header > :not(.back) {
+    max-width: 52rem;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    line-height: 1.08;
+    font-weight: 800;
+  }
+
+  .article-media {
+    max-width: 1040px;
+    aspect-ratio: 3 / 2;
+    max-height: 640px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .article-media :global([data-picture-slot]) {
+    font-size: 0.875rem;
+  }
+
+  .article-body {
+    padding-top: 48px;
+  }
+
+  .more {
+    background: var(--pale-sky);
+  }
+  .more-inner {
+    padding-block: var(--section-space);
+  }
+
+  @media (max-width: 720px) {
+    .article-header {
+      padding-top: 24px;
+      padding-bottom: 28px;
+    }
+    .article-body {
+      padding-top: 32px;
+    }
+  }
+</style>
