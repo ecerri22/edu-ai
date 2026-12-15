@@ -8,7 +8,7 @@ import type { ImageFunction } from 'astro/content/config';
  * client sends real content. Helpers in src/lib/format.ts handle both.
  */
 /** Icon names available in src/components/IconList.astro */
-const iconName = z.enum(['teacher', 'curriculum', 'shield', 'consent', 'lock', 'people']);
+const iconName = z.enum(['teacher', 'curriculum', 'shield', 'consent', 'lock', 'people', 'laptop', 'school']);
 
 const dateOrPlaceholder = z.union([z.coerce.date(), z.string()]);
 
@@ -252,6 +252,34 @@ const methodologyPage = defineCollection({
     }),
 });
 
+/** Editorial copy for the Capacity building page, keyed by language ("en"). */
+const capacityPage = defineCollection({
+  loader: file('src/content/capacity-page.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      /** The training work package: its months, lead and results are shown on the page. */
+      workPackage: z.string(),
+      description: z.string(),
+      header: pageHeader(image),
+      approach: z.object({
+        heading: z.string(),
+        paragraphs: z.array(z.string()),
+        factsHeading: z.string(),
+        facts: z.array(z.object({ label: z.string(), value: z.string() })),
+      }),
+      modules: headingText.extend({
+        items: z.array(z.object({ title: z.string(), meta: z.string().optional(), text: z.string() })),
+      }),
+      formats: headingText.extend({
+        points: z.array(z.object({ icon: iconName, title: z.string(), text: z.string() })),
+      }),
+      audience: headingText.extend({ items: z.array(z.string()) }),
+      materials: headingText.extend({ linkLabel: z.string(), empty: z.string() }),
+      cta: headingText.extend({ linkLabel: z.string() }),
+    }),
+});
+
 export const collections = {
   news,
   results,
@@ -266,4 +294,5 @@ export const collections = {
   resultsPage,
   pressPage,
   methodologyPage,
+  capacityPage,
 };

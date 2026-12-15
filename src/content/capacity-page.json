@@ -1,0 +1,65 @@
+{
+  "en": {
+    "title": "Capacity building",
+    "workPackage": "WP4",
+    "description": "[One-sentence description of the EDU AI training for teachers and trainers, for search engines.]",
+    "header": {
+      "kicker": "Capacity building",
+      "heading": "Training teachers and trainers to work with AI",
+      "text": "[Two sentences on who the training is for and what participants will be able to do afterwards.]",
+      "imagePlaceholder": "Photo: teachers at an EDU AI training session"
+    },
+    "approach": {
+      "heading": "How the training works",
+      "paragraphs": [
+        "[What the training programme is and how it builds on the needs analysis and the curriculum.]",
+        "[How online learning, workshops and practice in the classroom fit together.]",
+        "[What participants receive at the end, for example a certificate or open badge.]"
+      ],
+      "factsHeading": "Training at a glance",
+      "facts": [
+        { "label": "Participants", "value": "[000 teachers and trainers]" },
+        { "label": "Format", "value": "[Online course and workshops]" },
+        { "label": "Length", "value": "[00 hours over 00 weeks]" },
+        { "label": "Languages", "value": "[English and partner languages]" },
+        { "label": "Certificate", "value": "[Certificate of participation]" }
+      ]
+    },
+    "modules": {
+      "heading": "Training modules",
+      "text": "[One sentence on how the modules are organised.]",
+      "items": [
+        { "title": "[Module 1]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" },
+        { "title": "[Module 2]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" },
+        { "title": "[Module 3]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" },
+        { "title": "[Module 4]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" }
+      ]
+    },
+    "formats": {
+      "heading": "Ways to learn",
+      "text": "[One sentence on why the training mixes different formats.]",
+      "points": [
+        { "icon": "laptop", "title": "Online course", "text": "[Self-paced lessons on the project's learning platform.]" },
+        { "icon": "people", "title": "Workshops", "text": "[Hands-on sessions in each partner country.]" },
+        { "icon": "teacher", "title": "Train the trainer", "text": "[How experienced trainers are prepared to run the training in their own schools.]" },
+        { "icon": "school", "title": "Pilots in schools", "text": "[How the materials are tested with learners and improved.]" }
+      ]
+    },
+    "audience": {
+      "heading": "Who can take part",
+      "text": "[One sentence on how participants are selected in each partner country.]",
+      "items": ["[VET teachers]", "[In-company trainers]", "[Teacher educators]"]
+    },
+    "materials": {
+      "heading": "Training materials",
+      "text": "[One sentence: all materials are free to use and adapt.]",
+      "linkLabel": "See the training work package",
+      "empty": "The training materials will be published here when they are ready."
+    },
+    "cta": {
+      "heading": "Want to join the training?",
+      "text": "[One sentence on how schools and trainers can register their interest.]",
+      "linkLabel": "Contact the project team"
+    }
+  }
+}

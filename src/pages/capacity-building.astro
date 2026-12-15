@@ -1,0 +1,130 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FactsPanel from '../components/FactsPanel.astro';
+import NumberedCards from '../components/NumberedCards.astro';
+import IconList from '../components/IconList.astro';
+import GroupCards from '../components/GroupCards.astro';
+import WorkPackageResults from '../components/WorkPackageResults.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+
+const page = (await getEntry('capacityPage', lang))!.data;
+const wp = await getEntry('workPackages', page.workPackage);
+
+const facts: [string, string][] = [];
+if (wp) {
+  facts.push([t('facts.workPackage'), `${wp.id} ${wp.data.title}, ${wp.data.months}`]);
+  facts.push([t('facts.ledBy'), wp.data.lead]);
+}
+for (const { label, value } of page.approach.facts) facts.push([label, value]);
+
+const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, lang);
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.description}>
+  <PageHeader
+    kicker={page.header.kicker}
+    heading={page.header.heading}
+    text={page.header.text}
+    image={page.header.image}
+    imageAlt={page.header.imageAlt}
+    imagePlaceholder={page.header.imagePlaceholder}
+  />
+
+  <!-- Approach and key facts -->
+  <section class="split container" aria-labelledby="approach-heading">
+    <div class="split-main">
+      <h2 id="approach-heading" class="section-title">{page.approach.heading}</h2>
+      {page.approach.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+    </div>
+    <FactsPanel heading={page.approach.factsHeading} headingId="facts-heading" facts={facts} />
+  </section>
+
+  <!-- Modules -->
+  <section class="modules" aria-labelledby="modules-heading">
+    <div class="container modules-inner">
+      <div class="intro-row">
+        <h2 id="modules-heading" class="section-title">{page.modules.heading}</h2>
+        <p class="lead">{page.modules.text}</p>
+      </div>
+      <NumberedCards items={page.modules.items} />
+    </div>
+  </section>
+
+  <!-- Formats -->
+  <section class="split container formats" aria-labelledby="formats-heading">
+    <div class="split-main">
+      <h2 id="formats-heading" class="section-title">{page.formats.heading}</h2>
+      <p class="lead">{page.formats.text}</p>
+    </div>
+    <div class="formats-points">
+      <IconList items={page.formats.points} />
+    </div>
+  </section>
+
+  <!-- Audience -->
+  <section class="audience container" aria-labelledby="audience-heading">
+    <div class="intro-row">
+      <h2 id="audience-heading" class="section-title">{page.audience.heading}</h2>
+      <p class="lead">{page.audience.text}</p>
+    </div>
+    <GroupCards items={page.audience.items} />
+  </section>
+
+  <!-- Materials -->
+  <section class="materials" aria-labelledby="materials-heading">
+    <div class="container materials-inner">
+      <div class="section-head">
+        <h2 id="materials-heading" class="section-title">{page.materials.heading}</h2>
+        <a class="text-link" href={wpHref}>{page.materials.linkLabel}</a>
+      </div>
+      <p class="lead section-lead">{page.materials.text}</p>
+      <WorkPackageResults
+        workPackage={page.workPackage}
+        lang={lang}
+        emptyTitle={wp?.data.output}
+        emptyText={page.materials.empty}
+      />
+    </div>
+  </section>
+
+  <CtaBand
+    heading={page.cta.heading}
+    text={page.cta.text}
+    linkLabel={page.cta.linkLabel}
+    href={localizePath('/contact/', lang)}
+  />
+</BaseLayout>
+
+<style>
+  .modules {
+    background: var(--pale-sky);
+  }
+  .modules-inner {
+    padding-block: var(--section-space);
+  }
+
+  .formats {
+    /* Rules between the points use the light border on white. */
+    --rule: var(--border);
+  }
+  .formats-points {
+    flex: 1 1 420px;
+  }
+
+  .audience {
+    padding-bottom: var(--section-space);
+  }
+
+  .materials {
+    background: var(--surface);
+  }
+  .materials-inner {
+    padding-block: var(--section-space);
+  }
+</style>
