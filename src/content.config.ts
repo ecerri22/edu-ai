@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import type { ImageFunction } from 'astro/content/config';
 
 /**
  * Dates may be a real date (2027-03-01) or a [placeholder] string until the
@@ -138,6 +139,17 @@ const home = defineCollection({
 
 const headingText = z.object({ heading: z.string(), text: z.string() });
 
+/** The PageHeader at the top of inner pages. */
+const pageHeader = (image: ImageFunction) =>
+  z.object({
+    kicker: z.string(),
+    heading: z.string(),
+    text: z.string(),
+    image: image().optional(),
+    imageAlt: z.string().optional(),
+    imagePlaceholder: z.string().optional(),
+  });
+
 /** Editorial copy for the About page, keyed by language ("en"). */
 const about = defineCollection({
   loader: file('src/content/about.json'),
@@ -145,14 +157,7 @@ const about = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
-      header: z.object({
-        kicker: z.string(),
-        heading: z.string(),
-        text: z.string(),
-        image: image().optional(),
-        imageAlt: z.string().optional(),
-        imagePlaceholder: z.string().optional(),
-      }),
+      header: pageHeader(image),
       background: z.object({
         heading: z.string(),
         paragraphs: z.array(z.string()),
@@ -174,15 +179,21 @@ const partnersPage = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
-      header: z.object({
-        kicker: z.string(),
-        heading: z.string(),
-        text: z.string(),
-        image: image().optional(),
-        imageAlt: z.string().optional(),
-        imagePlaceholder: z.string().optional(),
-      }),
+      header: pageHeader(image),
       consortium: headingText,
+    }),
+});
+
+/** Editorial copy for the Activities page, keyed by language ("en"). */
+const activitiesPage = defineCollection({
+  loader: file('src/content/activities-page.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      header: pageHeader(image),
+      overview: headingText.extend({ jumpLabel: z.string() }),
+      relatedResultsHeading: z.string(),
     }),
 });
 
@@ -196,4 +207,5 @@ export const collections = {
   home,
   about,
   partnersPage,
+  activitiesPage,
 };

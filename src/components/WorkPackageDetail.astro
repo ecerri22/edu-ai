@@ -1,0 +1,117 @@
+---
+/**
+ * The content of one work package: months, title, description, lead partner,
+ * main activities and main output. Used in the homepage tabs and on the
+ * Activities page. The parent supplies the frame (border, padding).
+ * Anything passed in the default slot appears under the lead partner.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'workPackages'>;
+  lang?: Lang;
+  /** Heading level of the title; the "Main activities" heading is one lower. */
+  level?: 2 | 3;
+  /** Optional id for the title, e.g. for aria-labelledby. */
+  headingId?: string;
+}
+
+const { entry, lang, level = 3, headingId } = Astro.props;
+const t = useTranslations(lang);
+const Title = `h${level}` as 'h2' | 'h3';
+const Sub = `h${level + 1}` as 'h3' | 'h4';
+const { months, title, description, lead, activities, output } = entry.data;
+---
+
+<div class="wp-detail">
+  <div class="summary">
+    <p class="meta">{entry.id}, {months}</p>
+    <Title class="title" id={headingId}>{title}</Title>
+    <p class="description">{description}</p>
+    <p class="led-by">{t('wp.ledBy')} <strong>{lead}</strong></p>
+    <slot />
+  </div>
+  <div class="details">
+    <Sub class="details-title">{t('wp.activities')}</Sub>
+    <ul>
+      {activities.map((activity) => <li>{activity}</li>)}
+    </ul>
+    <p class="output">{t('wp.delivers')} <strong>{output}</strong></p>
+  </div>
+</div>
+
+<style>
+  .wp-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+  }
+  .summary {
+    flex: 1.3 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .meta {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--deep-sky);
+  }
+  .title {
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+  .description {
+    max-width: 36em;
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .led-by {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+  strong {
+    color: var(--ink);
+  }
+
+  .details {
+    flex: 1 1 320px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .details-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .output {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+
+  @media (max-width: 720px) {
+    .details {
+      padding: 22px;
+    }
+  }
+</style>

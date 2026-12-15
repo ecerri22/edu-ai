@@ -1,0 +1,169 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WorkPackageDetail from '../components/WorkPackageDetail.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { formatMonth } from '../lib/format';
+import { getWorkPackages } from '../lib/workPackages';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+
+const page = (await getEntry('activitiesPage', lang))!.data;
+const workPackages = await getWorkPackages();
+const results = (await getCollection('results', ({ data }) => data.lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const resultsFor = (wpId: string) => results.filter((r) => r.data.workPackage === wpId);
+const anchor = (wpId: string) => wpId.toLowerCase();
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.description}>
+  <PageHeader
+    kicker={page.header.kicker}
+    heading={page.header.heading}
+    text={page.header.text}
+    image={page.header.image}
+    imageAlt={page.header.imageAlt}
+    imagePlaceholder={page.header.imagePlaceholder}
+  />
+
+  <div class="container work-plan">
+    <section class="overview" aria-labelledby="overview-heading">
+      <div class="intro-row">
+        <h2 id="overview-heading" class="section-title">{page.overview.heading}</h2>
+        <p class="lead">{page.overview.text}</p>
+      </div>
+      <nav class="jump" aria-label={page.overview.jumpLabel}>
+        <ul>
+          {
+            workPackages.map((wp) => (
+              <li>
+                <a href={`#${anchor(wp.id)}`}>
+                  {wp.id} {wp.data.shortName}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </section>
+
+    {
+      workPackages.map((wp) => {
+        const related = resultsFor(wp.id);
+        return (
+          <section class="wp" id={anchor(wp.id)} aria-labelledby={`${anchor(wp.id)}-title`}>
+            <WorkPackageDetail entry={wp} lang={lang} level={2} headingId={`${anchor(wp.id)}-title`}>
+              {related.length > 0 && (
+                <div class="related">
+                  <h3>{page.relatedResultsHeading}</h3>
+                  <ul>
+                    {related.map((result) => (
+                      <li>
+                        <a href={localizePath(`/results/#${result.id}`, lang)}>{result.data.title}</a>
+                        <span class="available">
+                          {t('results.available')} {formatMonth(result.data.available, lang)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </WorkPackageDetail>
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .work-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: var(--section-space);
+  }
+  .overview {
+    margin-bottom: 24px;
+  }
+
+  /* Pill links styled like the homepage work package tabs. */
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1.5px solid #c5cbe0;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .jump a:hover {
+    border-color: var(--indigo);
+    background: var(--indigo);
+    color: var(--white);
+  }
+
+  .wp {
+    padding: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    scroll-margin-top: 24px;
+  }
+  .wp:target {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 1px var(--sky);
+  }
+
+  .related {
+    margin-top: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .related h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .related ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .related li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .related a {
+    font-weight: 600;
+  }
+  .available {
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+
+  @media (max-width: 720px) {
+    .wp {
+      padding: 24px;
+    }
+    .jump a {
+      padding: 0 16px;
+    }
+  }
+</style>
