@@ -1,0 +1,46 @@
+---
+/** Privacy policy at /privacy/. Text: src/content/legal/privacy.md */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { formatDate } from '../lib/format';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+
+const entry = (await getEntry('legal', 'privacy'))!;
+const { title, description, intro, updated } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <PageHeader heading={title} text={intro} photo={false} />
+
+  <div class="container policy">
+    <div class="prose">
+      <Content />
+      <p class="updated">
+        {t('legal.updated')}{' '}
+        {typeof updated === 'string' ? updated : <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated, lang)}</time>}
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .policy {
+    padding-top: 24px;
+    padding-bottom: var(--section-space);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0.6em;
+  }
+  .updated {
+    margin-top: 2.5em;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+</style>

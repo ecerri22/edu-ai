@@ -2,8 +2,7 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import ContactForm from '../components/ContactForm.astro';
-import FactsPanel from '../components/FactsPanel.astro';
+import ContactBlock from '../components/ContactBlock.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 import { displayHost, getPartners } from '../lib/partners';
 
@@ -14,22 +13,22 @@ const page = (await getEntry('contactPage', lang))!.data;
 const partners = await getPartners();
 const coordinator = partners.find((p) => p.data.isCoordinator);
 const others = partners.filter((p) => !p.data.isCoordinator);
-const { contactPerson, email, phone, address } = page.coordinator;
+const { contactPerson, phone } = page.coordinator;
 
-const details: [string, string, string?][] = [];
-if (coordinator) {
-  details.push([t('contact.organisation'), `${coordinator.data.name}, ${coordinator.data.country}`]);
-}
-details.push([t('contact.person'), contactPerson]);
-details.push([t('contact.email'), email, `mailto:${email}`]);
-details.push([t('contact.phone'), phone, `tel:${phone.replace(/[^\d+]/g, '')}`]);
-details.push([t('contact.address'), address]);
+const extra: { label: string; value: string; href?: string }[] = [
+  { label: t('contact.person'), value: contactPerson },
+  { label: t('contact.phone'), value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}` },
+];
 if (coordinator?.data.website) {
-  details.push([t('contact.website'), displayHost(coordinator.data.website), coordinator.data.website]);
+  extra.push({
+    label: t('contact.website'),
+    value: displayHost(coordinator.data.website),
+    href: coordinator.data.website,
+  });
 }
 ---
 
-<BaseLayout lang={lang} title={page.title} description={page.description} footerForm={false}>
+<BaseLayout lang={lang} title={page.title} description={page.description} footerContact={false}>
   <PageHeader
     kicker={page.header.kicker}
     heading={page.header.heading}
@@ -39,21 +38,10 @@ if (coordinator?.data.website) {
     imagePlaceholder={page.header.imagePlaceholder}
   />
 
-  <!-- Form and coordinator details -->
-  <div class="split container">
-    <section class="split-main" aria-labelledby="form-heading">
-      <h2 id="form-heading" class="section-title">{page.form.heading}</h2>
-      <p class="lead">{page.form.text}</p>
-      <div class="form-wrap">
-        <ContactForm lang={lang} variant="light" idPrefix="contact" rows={7} />
-      </div>
-      <p class="privacy">
-        {page.form.privacyNote}
-        <a href={localizePath('/privacy-policy/', lang)}>{t('footer.privacy')}</a>
-      </p>
-    </section>
-    <FactsPanel heading={page.coordinator.heading} headingId="coordinator-heading" facts={details} />
-  </div>
+  <!-- Email and coordinator -->
+  <section class="contact container" aria-labelledby="contact-heading">
+    <ContactBlock lang={lang} variant="light" headingId="contact-heading" extra={extra} />
+  </section>
 
   <!-- Partner contacts -->
   {
@@ -112,17 +100,8 @@ if (coordinator?.data.website) {
 </BaseLayout>
 
 <style>
-  .form-wrap {
-    display: flex;
-    margin-top: 8px;
-  }
-  .privacy {
-    font-size: 0.9375rem;
-    color: var(--muted-2);
-  }
-  .privacy a {
-    margin-left: 4px;
-    font-weight: 600;
+  .contact {
+    padding-block: var(--section-space);
   }
 
   .partners {

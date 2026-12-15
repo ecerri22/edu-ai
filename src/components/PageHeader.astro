@@ -13,23 +13,29 @@ interface Props {
   image?: ImageMetadata;
   imageAlt?: string;
   imagePlaceholder?: string;
+  /** false: only the indigo card, no photo frame (e.g. legal pages). */
+  photo?: boolean;
 }
 
-const { kicker, heading, text, image, imageAlt, imagePlaceholder = 'Page photo' } = Astro.props;
+const { kicker, heading, text, image, imageAlt, imagePlaceholder = 'Page photo', photo = true } = Astro.props;
 ---
 
 <section class="page-header container">
-  <div class="frame">
-    <div class="media">
-      <PhotoSlot
-        image={image}
-        alt={imageAlt}
-        placeholder={imagePlaceholder}
-        sizes="(max-width: 1320px) 100vw, 1240px"
-        widths={[640, 1024, 1440, 2048]}
-        loading="eager"
-      />
-    </div>
+  <div class:list={['frame', { 'frame--plain': !photo }]}>
+    {
+      photo && (
+        <div class="media">
+          <PhotoSlot
+            image={image}
+            alt={imageAlt}
+            placeholder={imagePlaceholder}
+            sizes="(max-width: 1320px) 100vw, 1240px"
+            widths={[640, 1024, 1440, 2048]}
+            loading="eager"
+          />
+        </div>
+      )
+    }
     <div class="card">
       {kicker && <p class="kicker">{kicker}</p>}
       <h1>{heading}</h1>
@@ -47,6 +53,14 @@ const { kicker, heading, text, image, imageAlt, imagePlaceholder = 'Page photo' 
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: #c9dcea;
+  }
+  .frame--plain {
+    min-height: 0;
+    background: none;
+  }
+  .frame--plain .card {
+    max-width: 880px;
+    margin: 0;
   }
   .media {
     position: absolute;
@@ -96,6 +110,12 @@ const { kicker, heading, text, image, imageAlt, imagePlaceholder = 'Page photo' 
     }
     .media :global([data-picture-slot]) {
       padding: 18px;
+    }
+    .frame--plain {
+      min-height: 0;
+    }
+    .frame--plain .card {
+      margin: 0;
     }
   }
 </style>

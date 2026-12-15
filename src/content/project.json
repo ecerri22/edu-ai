@@ -6,9 +6,23 @@
     "start": "[2026-01-01]",
     "end": "[2028-12-31]",
     "coordinator": "[Organisation, Country]",
-    "countries": ["[Country 1]", "[Country 2]", "[Country 3]", "[Country 4]"],
-    "targetGroups": ["[VET teachers and trainers]", "[VET learners]", "[VET school leaders]"],
+    "countries": [
+      "[Country 1]",
+      "[Country 2]",
+      "[Country 3]",
+      "[Country 4]"
+    ],
+    "targetGroups": [
+      "[VET teachers and trainers]",
+      "[VET learners]",
+      "[VET school leaders]"
+    ],
     "euGrant": "[EUR 000 000]",
-    "grantingAuthority": "[granting authority]"
+    "grantingAuthority": "[granting authority]",
+    "contact": {
+      "email": "[info@project-domain.eu]",
+      "organisation": "[Coordinator organisation]",
+      "address": "[address]"
+    }
   }
 }

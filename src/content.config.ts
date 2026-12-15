@@ -88,6 +88,12 @@ const project = defineCollection({
     targetGroups: z.array(z.string()),
     euGrant: z.string(),
     grantingAuthority: z.string(),
+    /** Public contact details, shown in the footer and on the Contact page. */
+    contact: z.object({
+      email: z.string(),
+      organisation: z.string(),
+      address: z.string(),
+    }),
   }),
 });
 
@@ -288,13 +294,10 @@ const contactPage = defineCollection({
       title: z.string(),
       description: z.string(),
       header: pageHeader(image),
-      form: headingText.extend({ privacyNote: z.string() }),
+      /** Extra coordinator details for the Contact page; email and address live in project.json. */
       coordinator: z.object({
-        heading: z.string(),
         contactPerson: z.string(),
-        email: z.string(),
         phone: z.string(),
-        address: z.string(),
       }),
       partners: headingText.extend({ linkLabel: z.string() }),
       /** Social media profiles, e.g. { "label": "LinkedIn", "url": "https://…" }. Hidden while empty. */
@@ -303,6 +306,19 @@ const contactPage = defineCollection({
         links: z.array(z.object({ label: z.string(), url: z.url() })),
       }),
     }),
+});
+
+/** Legal pages (privacy policy) as Markdown: src/content/legal/<id>.md */
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    intro: z.string().optional(),
+    /** Shown as "Last updated: …" at the end of the page. */
+    updated: dateOrPlaceholder,
+    lang: z.string().default('en'),
+  }),
 });
 
 export const collections = {
@@ -321,4 +337,5 @@ export const collections = {
   methodologyPage,
   capacityPage,
   contactPage,
+  legal,
 };

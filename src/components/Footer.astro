@@ -4,16 +4,16 @@ import { getEntry } from 'astro:content';
 import treeWhite from '../assets/brand/tree-white.png';
 import wordmarkWhite from '../assets/brand/wordmark-white.png';
 import EuEmblem from './EuEmblem.astro';
-import ContactForm from './ContactForm.astro';
+import ContactBlock from './ContactBlock.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
-  /** Hide the contact form, e.g. on the Contact page, which has its own. */
-  showForm?: boolean;
+  /** Hide the contact block, e.g. on the Contact page, which shows it already. */
+  showContact?: boolean;
 }
 
-const { lang, showForm = true } = Astro.props;
+const { lang, showContact = true } = Astro.props;
 const t = useTranslations(lang);
 const project = (await getEntry('project', 'edu-ai'))!.data;
 const year = new Date().getFullYear();
@@ -21,22 +21,22 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container inner">
-    <div class:list={['top', { 'top--compact': !showForm }]}>
-      <div class="intro">
-        {
-          showForm && (
-            <>
-              <h2>{t('footer.heading')}</h2>
-              <p>{t('footer.text')}</p>
-            </>
-          )
-        }
-        <div class="brand">
-          <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
-          <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
-        </div>
-      </div>
-      {showForm && <ContactForm lang={lang} variant="dark" idPrefix="footer-contact" />}
+    <div class="top">
+      {
+        showContact ? (
+          <ContactBlock lang={lang} variant="dark" headingId="footer-contact-heading">
+            <div class="brand">
+              <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
+              <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
+            </div>
+          </ContactBlock>
+        ) : (
+          <div class="brand brand--alone">
+            <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
+            <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
+          </div>
+        )
+      }
     </div>
 
     <div class="funding">
@@ -47,8 +47,7 @@ const year = new Date().getFullYear();
     <div class="legal">
       <span>{t('footer.copyright', { year, number: project.projectNumber })}</span>
       <span class="legal-links">
-        <a href={localizePath('/privacy-policy/', lang)}>{t('footer.privacy')}</a>
-        <a href={localizePath('/cookie-policy/', lang)}>{t('footer.cookies')}</a>
+        <a href={localizePath('/privacy/', lang)}>{t('footer.privacy')}</a>
       </span>
     </div>
   </div>
@@ -64,39 +63,17 @@ const year = new Date().getFullYear();
     padding-bottom: 36px;
   }
   .top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px;
     padding-bottom: 56px;
     border-bottom: 1px solid #4b4fb0;
-  }
-  .top--compact {
-    padding-bottom: 40px;
-  }
-  .top--compact .brand {
-    margin-top: 0;
-  }
-  .intro {
-    flex: 1 1 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  h2 {
-    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
-    line-height: 1.15;
-    font-weight: 800;
-    color: var(--white);
-  }
-  .intro p {
-    font-size: 1.0625rem;
-    line-height: 1.6;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 12px;
+  }
+  .brand--alone {
+    margin-top: 0;
   }
   .brand img:first-child {
     height: 48px;
@@ -149,7 +126,6 @@ const year = new Date().getFullYear();
       padding-top: 56px;
     }
     .top {
-      gap: 40px;
       padding-bottom: 40px;
     }
   }

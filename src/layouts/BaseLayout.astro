@@ -15,11 +15,11 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
-  /** Set to false on pages with their own contact form. */
-  footerForm?: boolean;
+  /** Set to false on the Contact page, which shows the contact block itself. */
+  footerContact?: boolean;
 }
 
-const { title, description, lang = defaultLang, footerForm = true } = Astro.props;
+const { title, description, lang = defaultLang, footerContact = true } = Astro.props;
 const t = useTranslations(lang);
 const pageTitle = title ? `${title} | ${t('site.name')}` : t('site.name');
 const metaDescription = description ?? t('site.description');
@@ -44,7 +44,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} showForm={footerForm} />
+    <Footer lang={lang} showContact={footerContact} />
   </body>
 </html>
 
