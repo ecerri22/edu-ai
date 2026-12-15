@@ -6,6 +6,8 @@ import PhotoSlot from '../components/PhotoSlot.astro';
 import WorkPackageTabs from '../components/WorkPackageTabs.astro';
 import ResultCard from '../components/ResultCard.astro';
 import NewsCard from '../components/NewsCard.astro';
+import PartnerGrid from '../components/PartnerGrid.astro';
+import ImpactBand from '../components/ImpactBand.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 import { dateValue } from '../lib/format';
 
@@ -15,9 +17,7 @@ const t = useTranslations(lang);
 const home = (await getEntry('home', lang))!.data;
 const project = (await getEntry('project', 'edu-ai'))!.data;
 
-const partners = (await getCollection('partners')).sort(
-  (a, b) => Number(b.data.isCoordinator) - Number(a.data.isCoordinator),
-);
+const partnerCount = (await getCollection('partners')).length;
 
 const results = (await getCollection('results', ({ data }) => data.lang === lang))
   .sort((a, b) => a.data.order - b.data.order)
@@ -50,7 +50,7 @@ const icons = {
         <dt>{t('facts.coordinator')}</dt>
         <dd>{project.coordinator}</dd>
         <dt>{t('facts.consortium')}</dt>
-        <dd>{`${partners.length} ${t('facts.partnersIn')} ${project.countries.length} ${t('facts.countries')}`}</dd>
+        <dd>{`${partnerCount} ${t('facts.partnersIn')} ${project.countries.length} ${t('facts.countries')}`}</dd>
       </dl>
       <a class="text-link" href={localizePath('/about/', lang)}>{home.intro.linkLabel}</a>
     </div>
@@ -58,35 +58,7 @@ const icons = {
 
   <!-- Partner logos -->
   <section class="partners container" aria-label={t('partners.label')}>
-    <ul class="partner-grid">
-      {
-        partners.map((partner) => {
-          const Wrapper = partner.data.website ? 'a' : 'div';
-          return (
-            <li class="partner">
-              <Wrapper class="partner-inner" href={partner.data.website || undefined}>
-                <div class="partner-logo">
-                  <PhotoSlot
-                    image={partner.data.logo}
-                    alt=""
-                    placeholder="Logo"
-                    tone="light"
-                    fit="contain"
-                    widths={[200, 400]}
-                    sizes="200px"
-                  />
-                </div>
-                <span class="partner-name">
-                  {partner.data.name}
-                  <br />
-                  {partner.data.country}
-                </span>
-              </Wrapper>
-            </li>
-          );
-        })
-      }
-    </ul>
+    <PartnerGrid />
   </section>
 
   <!-- Explainer -->
@@ -142,26 +114,7 @@ const icons = {
   </section>
 
   <!-- Impact -->
-  <section class="impact" aria-labelledby="impact-heading">
-    <div class="container impact-inner">
-      <div class="impact-intro">
-        <h2 id="impact-heading" class="section-title">{home.impact.heading}</h2>
-        <p>{home.impact.text}</p>
-      </div>
-      <ul class="impact-list">
-        {
-          home.impact.items.map((item) => (
-            <li>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12l5 5 9-10" />
-              </svg>
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  <ImpactBand heading={home.impact.heading} text={home.impact.text} items={home.impact.items} />
 
   <!-- News -->
   <section class="news container" aria-labelledby="news-heading">
@@ -176,12 +129,6 @@ const icons = {
 </BaseLayout>
 
 <style>
-  .lead {
-    font-size: var(--fs-lead);
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
   /* Intro */
   .intro {
     display: flex;
@@ -221,41 +168,6 @@ const icons = {
   .partners {
     padding-bottom: var(--section-space);
   }
-  .partner-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-  }
-  /* Dividers drawn per cell so an empty cell in the last row stays white. */
-  .partner {
-    box-shadow:
-      1px 0 0 var(--border),
-      0 1px 0 var(--border);
-  }
-  .partner-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 100%;
-    padding: 20px;
-    color: inherit;
-    text-decoration: none;
-  }
-  a.partner-inner:hover .partner-name {
-    text-decoration: underline;
-  }
-  .partner-logo {
-    height: 64px;
-  }
-  .partner-name {
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-
   /* Explainer */
   .explainer {
     background: var(--pale-sky);
@@ -332,52 +244,6 @@ const icons = {
     margin-bottom: 36px;
   }
 
-  /* Impact */
-  .impact {
-    background: var(--deep-sky);
-    color: var(--white);
-  }
-  .impact-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px;
-    padding-block: 96px;
-  }
-  .impact-intro {
-    flex: 1 1 360px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .impact-intro p {
-    font-size: var(--fs-lead);
-    line-height: 1.6;
-    color: #ddf0fa;
-  }
-  .impact-list {
-    flex: 1.6 1 560px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 12px;
-    padding: 0;
-    list-style: none;
-  }
-  .impact-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 20px;
-    border-radius: var(--radius-sm);
-    background: #0b5a86;
-    font-size: 1.0625rem;
-    line-height: 1.5;
-  }
-  .impact-list svg {
-    flex: none;
-    margin-top: 2px;
-    color: #9fd8f5;
-  }
-
   /* News */
   .news {
     padding-block: var(--section-space);
@@ -385,15 +251,11 @@ const icons = {
 
   @media (max-width: 720px) {
     .intro,
-    .explainer-inner,
-    .impact-inner {
+    .explainer-inner {
       gap: 36px;
     }
     .intro {
       padding-bottom: 56px;
-    }
-    .impact-inner {
-      padding-block: 64px;
     }
     .work-packages {
       padding-bottom: 72px;

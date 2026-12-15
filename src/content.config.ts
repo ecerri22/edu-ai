@@ -136,4 +136,35 @@ const home = defineCollection({
     }),
 });
 
-export const collections = { news, results, partners, workPackages, project, slides, home };
+const headingText = z.object({ heading: z.string(), text: z.string() });
+
+/** Editorial copy for the About page, keyed by language ("en"). */
+const about = defineCollection({
+  loader: file('src/content/about.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      header: z.object({
+        kicker: z.string(),
+        heading: z.string(),
+        text: z.string(),
+        image: image().optional(),
+        imageAlt: z.string().optional(),
+        imagePlaceholder: z.string().optional(),
+      }),
+      background: z.object({
+        heading: z.string(),
+        paragraphs: z.array(z.string()),
+        factsHeading: z.string(),
+      }),
+      objectives: headingText.extend({
+        items: z.array(z.object({ title: z.string(), text: z.string() })),
+      }),
+      targetGroups: headingText,
+      workPackages: headingText.extend({ linkLabel: z.string() }),
+      partners: headingText.extend({ linkLabel: z.string() }),
+    }),
+});
+
+export const collections = { news, results, partners, workPackages, project, slides, home, about };

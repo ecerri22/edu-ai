@@ -1,0 +1,76 @@
+---
+/** Grid of partner logos and names (content: src/content/partners.json). Coordinator first. */
+import { getCollection } from 'astro:content';
+import PhotoSlot from './PhotoSlot.astro';
+
+const partners = (await getCollection('partners')).sort(
+  (a, b) => Number(b.data.isCoordinator) - Number(a.data.isCoordinator),
+);
+---
+
+<ul class="partner-grid">
+  {
+    partners.map((partner) => {
+      const Wrapper = partner.data.website ? 'a' : 'div';
+      return (
+        <li class="partner">
+          <Wrapper class="partner-inner" href={partner.data.website || undefined}>
+            <div class="partner-logo">
+              <PhotoSlot
+                image={partner.data.logo}
+                alt=""
+                placeholder="Logo"
+                tone="light"
+                fit="contain"
+                widths={[200, 400]}
+                sizes="200px"
+              />
+            </div>
+            <span class="partner-name">
+              {partner.data.name}
+              <br />
+              {partner.data.country}
+            </span>
+          </Wrapper>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  /* Dividers drawn per cell so an empty cell in the last row stays white. */
+  .partner {
+    box-shadow:
+      1px 0 0 var(--border),
+      0 1px 0 var(--border);
+  }
+  .partner-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.partner-inner:hover .partner-name {
+    text-decoration: underline;
+  }
+  .partner-logo {
+    height: 64px;
+  }
+  .partner-name {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,290 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WorkPackageTabs from '../components/WorkPackageTabs.astro';
+import PartnerGrid from '../components/PartnerGrid.astro';
+import ImpactBand from '../components/ImpactBand.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+
+const about = (await getEntry('about', lang))!.data;
+// Expected impact is shared with the homepage, so it is edited in one place.
+const impact = (await getEntry('home', lang))!.data.impact;
+const project = (await getEntry('project', 'edu-ai'))!.data;
+const partnerCount = (await getCollection('partners')).length;
+
+const facts = [
+  [t('facts.programme'), project.programme],
+  [t('facts.projectNumber'), project.projectNumber],
+  [t('facts.duration'), project.duration],
+  [t('facts.start'), project.start],
+  [t('facts.end'), project.end],
+  [t('facts.coordinator'), project.coordinator],
+  [t('facts.consortium'), `${partnerCount} ${t('facts.partnersIn')} ${project.countries.length} ${t('facts.countries')}`],
+  [t('facts.countryList'), project.countries.join(', ')],
+  [t('facts.euGrant'), project.euGrant],
+];
+---
+
+<BaseLayout lang={lang} title={about.title} description={about.description}>
+  <PageHeader
+    kicker={about.header.kicker}
+    heading={about.header.heading}
+    text={about.header.text}
+    image={about.header.image}
+    imageAlt={about.header.imageAlt}
+    imagePlaceholder={about.header.imagePlaceholder}
+  />
+
+  <!-- Background and key facts -->
+  <section class="background container" aria-labelledby="background-heading">
+    <div class="background-body">
+      <h2 id="background-heading" class="section-title">{about.background.heading}</h2>
+      {about.background.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+    </div>
+    <aside class="facts-panel" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">{about.background.factsHeading}</h2>
+      <dl class="facts">
+        {
+          facts.map(([label, value]) => (
+            <div class="fact">
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+  </section>
+
+  <!-- Objectives -->
+  <section class="objectives" aria-labelledby="objectives-heading">
+    <div class="container objectives-inner">
+      <div class="intro-row">
+        <h2 id="objectives-heading" class="section-title">{about.objectives.heading}</h2>
+        <p class="lead">{about.objectives.text}</p>
+      </div>
+      <ol class="objective-grid">
+        {
+          about.objectives.items.map((item, i) => (
+            <li>
+              <span class="number" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Target groups -->
+  <section class="target-groups container" aria-labelledby="groups-heading">
+    <div class="intro-row">
+      <h2 id="groups-heading" class="section-title">{about.targetGroups.heading}</h2>
+      <p class="lead">{about.targetGroups.text}</p>
+    </div>
+    <ul class="group-grid">
+      {
+        project.targetGroups.map((group) => (
+          <li>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" />
+              <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2" />
+            </svg>
+            {group}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Work packages -->
+  <section class="work-packages container" aria-labelledby="wp-heading">
+    <div class="section-head">
+      <h2 id="wp-heading" class="section-title">{about.workPackages.heading}</h2>
+      <a class="text-link" href={localizePath('/activities/', lang)}>{about.workPackages.linkLabel}</a>
+    </div>
+    <p class="lead section-lead">{about.workPackages.text}</p>
+    <WorkPackageTabs lang={lang} />
+  </section>
+
+  <!-- Partners -->
+  <section class="partners container" aria-labelledby="partners-heading">
+    <div class="section-head">
+      <h2 id="partners-heading" class="section-title">{about.partners.heading}</h2>
+      <a class="text-link" href={localizePath('/partners/', lang)}>{about.partners.linkLabel}</a>
+    </div>
+    <p class="lead section-lead">{about.partners.text}</p>
+    <PartnerGrid />
+  </section>
+
+  <ImpactBand heading={impact.heading} text={impact.text} items={impact.items} />
+</BaseLayout>
+
+<style>
+  /* Background and facts */
+  .background {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 56px 64px;
+    padding-block: var(--section-space);
+  }
+  .background-body {
+    flex: 1.3 1 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .background-body .section-title {
+    margin-bottom: 4px;
+  }
+  .background-body .lead {
+    max-width: 38em;
+  }
+  .facts-panel {
+    flex: 1 1 380px;
+    padding: 32px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  .facts-panel h2 {
+    margin-bottom: 18px;
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: minmax(120px, 2fr) 3fr;
+    gap: 4px 20px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    font-size: 1rem;
+  }
+  .fact dt {
+    color: var(--muted-2);
+  }
+  .fact dd {
+    font-weight: 600;
+  }
+
+  /* Shared heading + sentence row */
+  .intro-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 56px;
+    margin-bottom: 40px;
+  }
+  .intro-row .section-title {
+    flex: 1 1 360px;
+  }
+  .intro-row .lead {
+    flex: 1.3 1 420px;
+    max-width: 38em;
+  }
+
+  /* Objectives */
+  .objectives {
+    background: var(--pale-sky);
+  }
+  .objectives-inner {
+    padding-block: var(--section-space);
+  }
+  .objective-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .objective-grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+  .number {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--deep-sky);
+  }
+  .objective-grid h3 {
+    margin-top: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .objective-grid p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Target groups */
+  .target-groups {
+    padding-top: var(--section-space);
+  }
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .group-grid li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  .group-grid svg {
+    flex: none;
+    color: var(--deep-sky);
+  }
+
+  /* Work packages and partners */
+  .section-lead {
+    max-width: 44em;
+    margin: -16px 0 32px;
+  }
+  .work-packages {
+    padding-top: var(--section-space);
+  }
+  .partners {
+    padding-block: var(--section-space);
+  }
+
+  @media (max-width: 720px) {
+    .background {
+      gap: 40px;
+    }
+    .facts-panel {
+      padding: 24px;
+    }
+    .fact {
+      grid-template-columns: 1fr;
+    }
+    .intro-row {
+      margin-bottom: 28px;
+    }
+    .objective-grid li {
+      padding: 24px;
+    }
+  }
+</style>

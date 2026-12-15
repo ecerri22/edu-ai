@@ -1,0 +1,88 @@
+---
+/** Deep sky band with a heading, a sentence and a grid of ticked items. */
+interface Props {
+  heading: string;
+  text?: string;
+  items: string[];
+  id?: string;
+}
+
+const { heading, text, items, id = 'impact-heading' } = Astro.props;
+---
+
+<section class="impact" aria-labelledby={id}>
+  <div class="container impact-inner">
+    <div class="impact-intro">
+      <h2 id={id} class="section-title">{heading}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <ul class="impact-list">
+      {
+        items.map((item) => (
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5 9-10" />
+            </svg>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .impact {
+    background: var(--deep-sky);
+    color: var(--white);
+  }
+  .impact :focus-visible {
+    outline-color: #9fd8f5;
+  }
+  .impact-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    padding-block: 96px;
+  }
+  .impact-intro {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .impact-intro p {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: #ddf0fa;
+  }
+  .impact-list {
+    flex: 1.6 1 560px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .impact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    background: #0b5a86;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .impact-list svg {
+    flex: none;
+    margin-top: 2px;
+    color: #9fd8f5;
+  }
+  @media (max-width: 720px) {
+    .impact-inner {
+      gap: 36px;
+      padding-block: 64px;
+    }
+  }
+</style>

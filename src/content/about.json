@@ -1,0 +1,45 @@
+{
+  "en": {
+    "title": "About the project",
+    "description": "[One-sentence description of the EDU AI project for search engines.]",
+    "header": {
+      "kicker": "About the project",
+      "heading": "Why EDU AI, and what it will change",
+      "text": "[Two sentences on the purpose of the project and who it is for.]",
+      "imagePlaceholder": "Photo: project partners working together"
+    },
+    "background": {
+      "heading": "Why the project is needed",
+      "paragraphs": [
+        "[The challenge: how AI is changing work in the trades and professions that vocational schools train for.]",
+        "[What is missing today in teacher training, curricula and guidance, and why it matters for learners.]",
+        "[How EDU AI answers this, in one or two sentences.]"
+      ],
+      "factsHeading": "Project at a glance"
+    },
+    "objectives": {
+      "heading": "Objectives",
+      "text": "[One sentence introducing the project objectives.]",
+      "items": [
+        { "title": "[Objective 1]", "text": "[What the partners will do and what will be different afterwards.]" },
+        { "title": "[Objective 2]", "text": "[What the partners will do and what will be different afterwards.]" },
+        { "title": "[Objective 3]", "text": "[What the partners will do and what will be different afterwards.]" },
+        { "title": "[Objective 4]", "text": "[What the partners will do and what will be different afterwards.]" }
+      ]
+    },
+    "targetGroups": {
+      "heading": "Who the project is for",
+      "text": "[One sentence on who will take part in and benefit from EDU AI.]"
+    },
+    "workPackages": {
+      "heading": "How the work is organised",
+      "text": "[One sentence: the project runs in five work packages, each led by a partner.]",
+      "linkLabel": "See all activities"
+    },
+    "partners": {
+      "heading": "The partnership",
+      "text": "[One sentence on the mix of schools, research and training organisations in the consortium.]",
+      "linkLabel": "Meet the partners"
+    }
+  }
+}
