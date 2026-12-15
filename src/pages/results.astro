@@ -1,0 +1,182 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ResultCard from '../components/ResultCard.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getWorkPackages } from '../lib/workPackages';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+
+const page = (await getEntry('resultsPage', lang))!.data;
+const workPackages = await getWorkPackages();
+const results = (await getCollection('results', ({ data }) => data.lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const countText = (count: number) =>
+  count === 1 ? t('results.countOne') : t('results.countMany', { count });
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.description}>
+  <PageHeader
+    kicker={page.header.kicker}
+    heading={page.header.heading}
+    text={page.header.text}
+    image={page.header.image}
+    imageAlt={page.header.imageAlt}
+    imagePlaceholder={page.header.imagePlaceholder}
+  />
+
+  <section
+    class="results container"
+    aria-labelledby="results-heading"
+    data-results
+    data-count-one={t('results.countOne')}
+    data-count-many={t('results.countMany')}
+  >
+    <div class="intro-row">
+      <h2 id="results-heading" class="section-title">{page.list.heading}</h2>
+      <p class="lead">{page.list.text}</p>
+    </div>
+
+    <!-- Shown by the script; without JS every result is listed. -->
+    <div class="filter" role="group" aria-label={t('results.filterLabel')} data-filter hidden>
+      <button type="button" aria-pressed="true" data-wp="all">{t('results.filterAll')}</button>
+      {
+        workPackages.map((wp) => (
+          <button type="button" aria-pressed="false" data-wp={wp.id}>
+            {wp.id} {wp.data.shortName}
+          </button>
+        ))
+      }
+    </div>
+
+    <p class="count" aria-live="polite" data-count>{countText(results.length)}</p>
+
+    <ul class="result-grid" data-list>
+      {
+        results.map((entry) => (
+          <li data-wp={entry.data.workPackage}>
+            <ResultCard entry={entry} lang={lang} detailed />
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="empty" data-empty hidden>{t('results.empty')}</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-results]');
+  const filter = root?.querySelector<HTMLElement>('[data-filter]');
+
+  if (root && filter) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-list] > li')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const { countOne = '', countMany = '' } = root.dataset;
+
+    const apply = (wp: string, updateUrl = true) => {
+      let shown = 0;
+      items.forEach((item) => {
+        const match = wp === 'all' || item.dataset.wp === wp;
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wp === wp)));
+      count.textContent = shown === 1 ? countOne : countMany.replace('{count}', String(shown));
+      empty.hidden = shown > 0;
+
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (wp === 'all') url.searchParams.delete('wp');
+        else url.searchParams.set('wp', wp);
+        url.hash = '';
+        history.replaceState(null, '', url);
+      }
+    };
+
+    filter.hidden = false;
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.wp ?? 'all')));
+
+    // Open pre-filtered from a link like /results/?wp=WP3. A link to one
+    // result (/results/#id) keeps every result visible so the target shows.
+    const requested = new URL(location.href).searchParams.get('wp');
+    if (requested && !location.hash && buttons.some((b) => b.dataset.wp === requested)) {
+      apply(requested, false);
+    }
+  }
+</script>
+
+<style>
+  .results {
+    padding-block: var(--section-space);
+  }
+
+  /* Pills styled like the work package tabs. */
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .filter[hidden] {
+    display: none;
+  }
+  .filter button {
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1.5px solid #c5cbe0;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter button:hover {
+    border-color: var(--indigo);
+  }
+  .filter button[aria-pressed='true'] {
+    border-color: var(--indigo);
+    background: var(--indigo);
+    color: var(--white);
+  }
+
+  .count {
+    margin-bottom: 28px;
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 40px 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .result-grid li[hidden] {
+    display: none;
+  }
+
+  .empty {
+    padding: 32px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+  .empty[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .filter button {
+      padding: 0 16px;
+    }
+  }
+</style>

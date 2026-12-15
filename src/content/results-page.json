@@ -1,0 +1,16 @@
+{
+  "en": {
+    "title": "Results",
+    "description": "[One-sentence description of the EDU AI results for search engines.]",
+    "header": {
+      "kicker": "Results",
+      "heading": "Results you will be able to use",
+      "text": "[Two sentences on what the project produces, who it is for and that everything is free to download.]",
+      "imagePlaceholder": "Photo: a teacher using EDU AI materials in class"
+    },
+    "list": {
+      "heading": "All results",
+      "text": "[One sentence: results are published here as each work package finishes them.]"
+    }
+  }
+}

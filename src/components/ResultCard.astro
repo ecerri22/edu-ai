@@ -1,4 +1,9 @@
 ---
+/**
+ * A project result. The compact version (homepage) shows cover, title and
+ * summary. The detailed version (Results page) adds the work package, type,
+ * and a PDF download link once `file` is set, otherwise the availability date.
+ */
 import type { CollectionEntry } from 'astro:content';
 import PhotoSlot from './PhotoSlot.astro';
 import { formatMonth } from '../lib/format';
@@ -8,19 +13,52 @@ interface Props {
   entry: CollectionEntry<'results'>;
   lang?: Lang;
   headingLevel?: 'h2' | 'h3';
+  detailed?: boolean;
 }
 
-const { entry, lang, headingLevel: Heading = 'h3' } = Astro.props;
+const { entry, lang, headingLevel: Heading = 'h3', detailed = false } = Astro.props;
 const t = useTranslations(lang);
-const { title, summary, available, cover, coverAlt, coverPlaceholder } = entry.data;
+const { title, summary, available, cover, coverAlt, coverPlaceholder, workPackage, type, file } = entry.data;
+const availableText = `${t('results.available')} ${formatMonth(available, lang)}`;
 ---
 
-<article class="result-card">
+<article class:list={['result-card', { 'result-card--detailed': detailed }]} id={detailed ? entry.id : undefined}>
   <div class="media">
     <PhotoSlot image={cover} alt={coverAlt} placeholder={coverPlaceholder} tone="pale" sizes="(max-width: 720px) 100vw, 420px" />
   </div>
+  {
+    detailed && (
+      <p class="meta">
+        <span class="wp">{workPackage}</span>
+        <span>{type}</span>
+      </p>
+    )
+  }
   <Heading class="title">{title}</Heading>
-  <p class="summary">{summary} {t('results.available')} {formatMonth(available, lang)}.</p>
+  {
+    detailed ? (
+      <>
+        <p class="summary">{summary}</p>
+        <div class="action">
+          {file ? (
+            <a class="download" href={file}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              {t('results.download')}
+              <span class="visually-hidden">: {title}</span>
+            </a>
+          ) : (
+            <p class="available">{availableText}</p>
+          )}
+        </div>
+      </>
+    ) : (
+      <p class="summary">
+        {summary} {availableText}.
+      </p>
+    )
+  }
 </article>
 
 <style>
@@ -42,5 +80,55 @@ const { title, summary, available, cover, coverAlt, coverPlaceholder } = entry.d
     font-size: 1rem;
     line-height: 1.55;
     color: var(--muted);
+  }
+
+  /* Detailed version */
+  .result-card--detailed {
+    height: 100%;
+    scroll-margin-top: 24px;
+  }
+  .result-card--detailed:target .media {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 0.875rem;
+    color: var(--muted-2);
+  }
+  .wp {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--pale-sky);
+    color: var(--deep-sky);
+    font-weight: 600;
+  }
+  .action {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--indigo);
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .download:hover {
+    background: var(--deep-sky);
+    color: var(--white);
+  }
+  .available {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--muted-2);
   }
 </style>

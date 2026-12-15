@@ -33,6 +33,7 @@ const results = defineCollection({
       workPackage: z.enum(['WP1', 'WP2', 'WP3', 'WP4', 'WP5']),
       type: z.string(),
       available: dateOrPlaceholder,
+      /** Path to the PDF in public/, e.g. /files/training-curriculum.pdf */
       file: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
@@ -197,6 +198,18 @@ const activitiesPage = defineCollection({
     }),
 });
 
+/** Editorial copy for the Results page, keyed by language ("en"). */
+const resultsPage = defineCollection({
+  loader: file('src/content/results-page.json'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      header: pageHeader(image),
+      list: headingText,
+    }),
+});
+
 export const collections = {
   news,
   results,
@@ -208,4 +221,5 @@ export const collections = {
   about,
   partnersPage,
   activitiesPage,
+  resultsPage,
 };
