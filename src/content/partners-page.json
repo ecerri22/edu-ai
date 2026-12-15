@@ -1,0 +1,16 @@
+{
+  "en": {
+    "title": "Partners",
+    "description": "[One-sentence description of the EDU AI partnership for search engines.]",
+    "header": {
+      "kicker": "Partners",
+      "heading": "The organisations behind EDU AI",
+      "text": "[Two sentences on how the partners complement each other.]",
+      "imagePlaceholder": "Photo: partners at a project meeting"
+    },
+    "consortium": {
+      "heading": "The consortium",
+      "text": "[One sentence on the mix of vocational schools, research and training organisations in the partnership.]"
+    }
+  }
+}

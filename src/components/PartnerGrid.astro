@@ -1,11 +1,9 @@
 ---
 /** Grid of partner logos and names (content: src/content/partners.json). Coordinator first. */
-import { getCollection } from 'astro:content';
 import PhotoSlot from './PhotoSlot.astro';
+import { getPartners } from '../lib/partners';
 
-const partners = (await getCollection('partners')).sort(
-  (a, b) => Number(b.data.isCoordinator) - Number(a.data.isCoordinator),
-);
+const partners = await getPartners();
 ---
 
 <ul class="partner-grid">

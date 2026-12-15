@@ -1,0 +1,195 @@
+---
+/**
+ * One partner with logo, name, country, type, description, role and website.
+ * The coordinator gets a badge and a wide, highlighted layout.
+ */
+import type { CollectionEntry } from 'astro:content';
+import PhotoSlot from './PhotoSlot.astro';
+import { displayHost } from '../lib/partners';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'partners'>;
+  lang?: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { name, country, type, logo, website, description, role, isCoordinator } = entry.data;
+---
+
+<article class:list={['partner-card', { 'partner-card--coordinator': isCoordinator }]} id={entry.id}>
+  <div class="logo">
+    <PhotoSlot image={logo} alt="" placeholder="Logo" tone="light" fit="contain" widths={[240, 480]} sizes="280px" />
+  </div>
+
+  <div class="body">
+    {isCoordinator && <p class="badge">{t('partners.coordinator')}</p>}
+    <h3>{name}</h3>
+    <dl class="meta">
+      <div>
+        <dt>{t('partners.country')}</dt>
+        <dd>{country}</dd>
+      </div>
+      <div>
+        <dt>{t('partners.type')}</dt>
+        <dd>{type}</dd>
+      </div>
+    </dl>
+    <p class="description">{description}</p>
+    <div class="role">
+      <p class="role-label">{t('partners.role')}</p>
+      <p class="role-text">{role}</p>
+    </div>
+    {
+      website && (
+        <a class="website" href={website} rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+          </svg>
+          <span>
+            <span class="visually-hidden">{t('partners.website')}: </span>
+            {displayHost(website)}
+          </span>
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .partner-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+  .logo {
+    height: 96px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .badge {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--indigo);
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    font-size: 0.9375rem;
+  }
+  .meta div {
+    display: flex;
+    gap: 8px;
+  }
+  .meta dt {
+    color: var(--muted-2);
+  }
+  .meta dd {
+    font-weight: 600;
+  }
+
+  .description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .role {
+    align-self: stretch;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .role-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--deep-sky);
+  }
+  .role-text {
+    margin-top: 4px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .website {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--deep-sky);
+  }
+  .website svg {
+    flex: none;
+  }
+
+  /* Coordinator: full width, pale sky panel, logo beside the text on wide screens. */
+  .partner-card--coordinator {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    padding: 36px;
+    border-color: var(--pale-sky);
+    background: var(--pale-sky);
+  }
+  .partner-card--coordinator .logo {
+    flex: 0 1 320px;
+    height: auto;
+    min-height: 180px;
+    background: var(--white);
+  }
+  .partner-card--coordinator .logo :global([data-picture-slot]) {
+    background: var(--white);
+  }
+  .partner-card--coordinator .body {
+    flex: 1 1 420px;
+  }
+  .partner-card--coordinator h3 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    font-weight: 800;
+  }
+  .partner-card--coordinator .description {
+    font-size: var(--fs-lead);
+    max-width: 40em;
+  }
+  .partner-card--coordinator .role {
+    background: var(--white);
+  }
+
+  @media (max-width: 720px) {
+    .partner-card,
+    .partner-card--coordinator {
+      padding: 22px;
+    }
+    .partner-card--coordinator .logo {
+      flex-basis: 100%;
+      min-height: 120px;
+    }
+  }
+</style>
