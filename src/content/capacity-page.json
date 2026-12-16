@@ -2,63 +2,86 @@
   "en": {
     "title": "Capacity building",
     "workPackage": "WP4",
-    "description": "[One-sentence description of the EDU AI training for teachers and trainers, for search engines.]",
+    "description": "EDUAI-Global trains at least 120 academic and administrative staff in partner universities to use AI ethically, inclusively and effectively.",
     "header": {
       "kicker": "Capacity building",
-      "heading": "Training teachers and trainers to work with AI",
-      "text": "[Two sentences on who the training is for and what participants will be able to do afterwards.]",
-      "imagePlaceholder": "Photo: teachers at an EDU AI training session"
+      "heading": "Training university staff to use AI responsibly",
+      "text": "EDUAI-Global trains at least 120 academic and administrative staff in partner universities to use AI ethically, inclusively and effectively in teaching, assessment and academic support.",
+      "imagePlaceholder": "Photo: university staff at an EDUAI-Global training session"
     },
     "approach": {
       "heading": "How the training works",
       "paragraphs": [
-        "[What the training programme is and how it builds on the needs analysis and the curriculum.]",
-        "[How online learning, workshops and practice in the classroom fit together.]",
-        "[What participants receive at the end, for example a certificate or open badge.]"
+        "The capacity-building programme strengthens staff competences and pilots AI-supported teaching, using the redesigned courses and the EDUAI Toolkit.",
+        "Blended workshops and webinars are followed by pilot teaching in real courses. Feedback from the pilots is used to evaluate and refine the materials."
       ],
       "factsHeading": "Training at a glance",
       "facts": [
-        { "label": "Participants", "value": "[000 teachers and trainers]" },
-        { "label": "Format", "value": "[Online course and workshops]" },
-        { "label": "Length", "value": "[00 hours over 00 weeks]" },
-        { "label": "Languages", "value": "[English and partner languages]" },
-        { "label": "Certificate", "value": "[Certificate of participation]" }
+        {
+          "label": "Participants",
+          "value": "At least 120 academic and administrative staff"
+        },
+        {
+          "label": "Format",
+          "value": "Blended workshops and webinars"
+        },
+        {
+          "label": "Main workshop",
+          "value": "Palermo, Italy, 3 days"
+        },
+        {
+          "label": "Pilots",
+          "value": "At least 6 courses, at least 1,000 students"
+        }
       ]
     },
-    "modules": {
-      "heading": "Training modules",
-      "text": "[One sentence on how the modules are organised.]",
+    "topics": {
+      "heading": "Training topics",
+      "text": "The training covers four topics.",
       "items": [
-        { "title": "[Module 1]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" },
-        { "title": "[Module 2]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" },
-        { "title": "[Module 3]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" },
-        { "title": "[Module 4]", "meta": "[0 hours]", "text": "[What participants learn in this module.]" }
+        "Ethical and responsible use of AI in higher education",
+        "AI-supported pedagogy and course design",
+        "AI and assessment, academic integrity",
+        "Inclusion and fair access in AI-supported learning"
       ]
     },
     "formats": {
       "heading": "Ways to learn",
-      "text": "[One sentence on why the training mixes different formats.]",
+      "text": "The programme combines training, teaching practice and peer learning.",
       "points": [
-        { "icon": "laptop", "title": "Online course", "text": "[Self-paced lessons on the project's learning platform.]" },
-        { "icon": "people", "title": "Workshops", "text": "[Hands-on sessions in each partner country.]" },
-        { "icon": "teacher", "title": "Train the trainer", "text": "[How experienced trainers are prepared to run the training in their own schools.]" },
-        { "icon": "school", "title": "Pilots in schools", "text": "[How the materials are tested with learners and improved.]" }
+        {
+          "icon": "people",
+          "title": "Staff training workshops",
+          "text": "Blended workshops and webinars on ethical AI use, AI-supported pedagogy, assessment and inclusion. The main face-to-face training takes place in Palermo (3 days)."
+        },
+        {
+          "icon": "school",
+          "title": "Pilot teaching",
+          "text": "AI-supported teaching tested in at least 6 redesigned courses, reaching at least 1,000 students."
+        },
+        {
+          "icon": "teacher",
+          "title": "Peer learning and internal multipliers",
+          "text": "Trained staff support colleagues, and AI topics are built into the universities' continuing professional development."
+        }
       ]
     },
     "audience": {
       "heading": "Who can take part",
-      "text": "[One sentence on how participants are selected in each partner country.]",
-      "items": ["[VET teachers]", "[In-company trainers]", "[Teacher educators]"]
+      "text": "The training is for staff of the partner universities.",
+      "items": [
+        "Academic staff",
+        "Administrative and management staff"
+      ]
     },
     "materials": {
       "heading": "Training materials",
-      "text": "[One sentence: all materials are free to use and adapt.]",
+      "text": "The training materials and the pilot evaluation are published here.",
       "linkLabel": "See the training work package",
       "empty": "The training materials will be published here when they are ready."
     },
     "cta": {
-      "heading": "Want to join the training?",
-      "text": "[One sentence on how schools and trainers can register their interest.]",
+      "heading": "Questions about the training?",
       "linkLabel": "Contact the project team"
     }
   }

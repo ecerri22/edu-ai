@@ -1,27 +1,32 @@
 {
   "edu-ai": {
-    "programme": "[Erasmus+ KA2]",
-    "projectNumber": "[000000000]",
-    "duration": "[36 months, 2026 to 2029]",
-    "start": "[2026-01-01]",
-    "end": "[2028-12-31]",
-    "coordinator": "[Organisation, Country]",
-    "countries": [
-      "[Country 1]",
-      "[Country 2]",
-      "[Country 3]",
-      "[Country 4]"
-    ],
+    "title": "Empowering Digital Universities through AI Ethics in Cross-Regional Education Systems",
+    "acronym": "EDUAI-Global",
+    "programme": "Erasmus+ Capacity Building in Higher Education (CBHE), Strand 1, cross-regional",
+    "call": "ERASMUS-EDU-2026-CBHE-CROSS-REGIONAL",
+    "projectNumber": "[project number]",
+    "duration": "24 months",
+    "start": "[start date]",
+    "end": "[end date]",
+    "coordinator": "University of Nigeria, Nsukka (Nigeria)",
+    "countries": ["Nigeria", "Albania", "Spain", "Italy"],
     "targetGroups": [
-      "[VET teachers and trainers]",
-      "[VET learners]",
-      "[VET school leaders]"
+      "Academic staff",
+      "Administrative and management staff",
+      "Students"
+    ],
+    "secondaryTargetGroups": [
+      "University leadership",
+      "Policymakers",
+      "Accreditation bodies",
+      "Employers",
+      "Other higher education institutions"
     ],
     "euGrant": "[EUR 000 000]",
-    "grantingAuthority": "[granting authority]",
+    "grantingAuthority": "the European Education and Culture Executive Agency (EACEA)",
     "contact": {
       "email": "[info@project-domain.eu]",
-      "organisation": "[Coordinator organisation]",
+      "organisation": "University of Nigeria, Nsukka",
       "address": "[address]"
     }
   }

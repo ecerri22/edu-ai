@@ -1,7 +1,7 @@
 ---
 /**
- * The content of one work package: months, title, description, lead partner,
- * main activities and main output. Used in the homepage tabs and on the
+ * The content of one work package: months, title, description, lead and
+ * co-lead partner, main activities and public deliverables (with due month). Used in the homepage tabs and on the
  * Activities page. The parent supplies the frame (border, padding).
  * Anything passed in the default slot appears under the lead partner.
  */
@@ -15,21 +15,28 @@ interface Props {
   level?: 2 | 3;
   /** Optional id for the title, e.g. for aria-labelledby. */
   headingId?: string;
+  /** Show the status label (planned, in progress, done) next to the months. */
+  showStatus?: boolean;
 }
 
-const { entry, lang, level = 3, headingId } = Astro.props;
+const { entry, lang, level = 3, headingId, showStatus = false } = Astro.props;
 const t = useTranslations(lang);
 const Title = `h${level}` as 'h2' | 'h3';
 const Sub = `h${level + 1}` as 'h3' | 'h4';
-const { months, title, description, lead, activities, output } = entry.data;
+const { months, title, description, lead, coLead, status, activities, deliverables } = entry.data;
 ---
 
 <div class="wp-detail">
   <div class="summary">
-    <p class="meta">{entry.id}, {months}</p>
+    <p class="meta">
+      <span>{entry.id}, {months}</span>
+      {showStatus && <span class:list={['status', `status--${status}`]}>{t(`wp.status.${status}`)}</span>}
+    </p>
     <Title class="title" id={headingId}>{title}</Title>
     <p class="description">{description}</p>
-    <p class="led-by">{t('wp.ledBy')} <strong>{lead}</strong></p>
+    <p class="led-by">
+      {t('wp.ledBy')} <strong>{lead}</strong>{coLead && <>, {t('wp.coLedBy')} <strong>{coLead}</strong></>}
+    </p>
     <slot />
   </div>
   <div class="details">
@@ -37,7 +44,20 @@ const { months, title, description, lead, activities, output } = entry.data;
     <ul>
       {activities.map((activity) => <li>{activity}</li>)}
     </ul>
-    <p class="output">{t('wp.delivers')} <strong>{output}</strong></p>
+    {
+      deliverables.length > 0 && (
+        <div class="output">
+          <Sub class="output-title">{t('wp.delivers')}</Sub>
+          <ul class="deliverables">
+            {deliverables.map((d) => (
+              <li>
+                <strong>{d.title}</strong>, {t('wp.month', { month: d.month })}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </div>
 </div>
 
@@ -54,9 +74,28 @@ const { months, title, description, lead, activities, output } = entry.data;
     gap: 14px;
   }
   .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--deep-sky);
+  }
+  .status {
+    padding: 3px 11px;
+    border: 1.5px solid #c5cbe0;
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    color: var(--muted-2);
+  }
+  .status--in-progress {
+    border-color: var(--deep-sky);
+    color: var(--deep-sky);
+  }
+  .status--done {
+    border-color: #1d6b3a;
+    color: #1d6b3a;
   }
   .title {
     font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
@@ -102,9 +141,21 @@ const { months, title, description, lead, activities, output } = entry.data;
     color: var(--muted);
   }
   .output {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin-top: 8px;
     padding-top: 14px;
     border-top: 1px solid var(--border);
+  }
+  .output-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: var(--muted-2);
+  }
+  .deliverables {
+    gap: 6px;
     font-size: 0.9375rem;
     color: var(--muted-2);
   }

@@ -2,51 +2,154 @@
   {
     "id": "WP1",
     "shortName": "Management",
-    "title": "[Project management and quality assurance]",
-    "months": "months [1 to 36]",
-    "lead": "[Partner]",
-    "description": "[How the consortium is coordinated, how quality is checked and how risks are handled.]",
-    "activities": ["[Partner meetings]", "[Quality plan]", "[Reporting]"],
-    "output": "[Quality and management plan]"
+    "title": "Project management, coordination and financial control",
+    "months": "months 1 to 24",
+    "lead": "University of Nigeria, Nsukka",
+    "coLead": "RIFE",
+    "status": "planned",
+    "description": "Ensures effective coordination, sound financial management and timely delivery of all results, in line with Erasmus+ rules.",
+    "activities": [
+      "Project governance and Steering Committee",
+      "Administrative and contractual management",
+      "Financial management and internal control",
+      "Monitoring and progress reporting",
+      "Risk management"
+    ],
+    "deliverables": [
+      {
+        "title": "Project Handbook",
+        "month": 2
+      }
+    ]
   },
   {
     "id": "WP2",
-    "shortName": "Research",
-    "title": "Research and needs analysis",
-    "months": "months 2 to 9",
-    "lead": "[Partner]",
-    "description": "[Survey and focus groups with teachers, trainers and learners in every partner country.]",
-    "activities": ["[Desk research]", "[Online survey]", "[Focus groups]"],
-    "output": "Needs analysis report"
+    "shortName": "Needs analysis and governance",
+    "title": "Joint needs analysis and ethical AI governance framework",
+    "months": "months 1 to 6",
+    "lead": "Universitat de València",
+    "coLead": "ALPE",
+    "status": "planned",
+    "description": "Builds the evidence base and common foundation for ethical AI in higher education: a joint needs analysis and institutional ethical AI governance frameworks adapted to each partner.",
+    "activities": [
+      "Institutional self-assessment and data collection",
+      "Comparative cross-regional analysis",
+      "Drafting of ethical AI governance frameworks",
+      "Validation and institutional endorsement"
+    ],
+    "deliverables": [
+      {
+        "title": "Joint Needs Analysis Report",
+        "month": 4
+      },
+      {
+        "title": "Ethical AI Governance Frameworks",
+        "month": 6
+      }
+    ]
   },
   {
     "id": "WP3",
-    "shortName": "Curriculum",
-    "title": "[Curriculum development]",
-    "months": "months [10 to 20]",
-    "lead": "[Partner]",
-    "description": "[What the curriculum will cover and how it is built from the needs analysis.]",
-    "activities": ["[Activity 1]", "[Activity 2]", "[Activity 3]"],
-    "output": "[Training curriculum]"
+    "shortName": "Curriculum and toolkit",
+    "title": "Curriculum modernisation and EDUAI Toolkit",
+    "months": "months 4 to 12",
+    "lead": "University of Elbasan",
+    "coLead": "Kolegji Universitar REALD",
+    "status": "planned",
+    "description": "Modernises selected courses with ethical, responsible and pedagogically sound uses of AI, and develops the EDUAI Toolkit for educators.",
+    "activities": [
+      "Curriculum mapping and selection of pilot courses",
+      "Redesign of courses and learning outcomes",
+      "Development of the EDUAI Toolkit",
+      "Internal validation"
+    ],
+    "deliverables": [
+      {
+        "title": "Modernised course descriptions and syllabi, at least 6 courses",
+        "month": 10
+      },
+      {
+        "title": "EDUAI Toolkit for educators",
+        "month": 12
+      }
+    ]
   },
   {
     "id": "WP4",
     "shortName": "Training and pilots",
-    "title": "[Teacher training and pilots]",
-    "months": "months [18 to 32]",
-    "lead": "[Partner]",
-    "description": "[How teachers are trained and how the materials are tested with learners.]",
-    "activities": ["[Activity 1]", "[Activity 2]", "[Activity 3]"],
-    "output": "[Pilot evaluation report]"
+    "title": "Capacity building and pilot implementation",
+    "months": "months 8 to 18",
+    "lead": "Federal University Otuoke",
+    "coLead": "University of Elbasan",
+    "status": "planned",
+    "description": "Strengthens staff competences and pilots AI-supported teaching using the redesigned courses and the toolkit.",
+    "activities": [
+      "Design of the capacity-building programme",
+      "Staff training workshops (blended)",
+      "Pilot implementation in courses",
+      "Feedback, evaluation and refinement"
+    ],
+    "deliverables": [
+      {
+        "title": "Capacity-building events package",
+        "month": 14
+      },
+      {
+        "title": "Pilot implementation and evaluation report",
+        "month": 18
+      }
+    ]
   },
   {
     "id": "WP5",
-    "shortName": "Dissemination",
-    "title": "[Dissemination and exploitation]",
-    "months": "months [1 to 36]",
-    "lead": "[Partner]",
-    "description": "[How results reach schools, employers and policy makers beyond the partnership.]",
-    "activities": ["[Activity 1]", "[Activity 2]", "[Activity 3]"],
-    "output": "[Dissemination plan]"
+    "shortName": "Dissemination and policy",
+    "title": "Dissemination, policy dialogue and impact",
+    "months": "months 6 to 24",
+    "lead": "RIFE",
+    "coLead": "ALPE",
+    "status": "planned",
+    "description": "Maximises visibility, uptake and policy relevance of the results, and promotes ethical AI practice beyond the consortium.",
+    "activities": [
+      "Communication and dissemination (website, social media, newsletters)",
+      "Institutional and national dissemination events",
+      "Policy dialogue with ministries, accreditation bodies and employers",
+      "Global Forum on Ethical AI in Higher Education"
+    ],
+    "deliverables": [
+      {
+        "title": "Dissemination and communication package",
+        "month": 20
+      },
+      {
+        "title": "Policy recommendations",
+        "month": 22
+      },
+      {
+        "title": "Global Forum event package",
+        "month": 24
+      }
+    ]
+  },
+  {
+    "id": "WP6",
+    "shortName": "Quality and sustainability",
+    "title": "Quality assurance, monitoring, evaluation and sustainability",
+    "months": "months 1 to 24",
+    "lead": "Università degli Studi di Palermo",
+    "coLead": "RIFE",
+    "status": "planned",
+    "description": "Ensures quality, coherence and sustainability during and after the project.",
+    "activities": [
+      "Quality assurance framework and indicators",
+      "Continuous monitoring and internal evaluation",
+      "External feedback and expert review",
+      "Sustainability and exploitation planning"
+    ],
+    "deliverables": [
+      {
+        "title": "Final evaluation and sustainability report",
+        "month": 24
+      }
+    ]
   }
 ]

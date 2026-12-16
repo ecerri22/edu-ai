@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import tree from '../assets/brand/tree.png';
-import wordmark from '../assets/brand/wordmark.png';
+import Logo from './Logo.astro';
 import EuEmblem from './EuEmblem.astro';
 import { nav, localizePath, useTranslations, type Lang } from '../i18n/ui';
 
@@ -22,8 +20,7 @@ const isCurrent = (href: string) => {
 
 <header class="site-header container">
   <a href={localizePath('/', lang)} class="brand" aria-label={t('header.home')}>
-    <Image src={tree} alt="" height={50} densities={[1, 2]} loading="eager" />
-    <Image src={wordmark} alt="" height={22} densities={[1, 2]} loading="eager" />
+    <Logo lang={lang} tone="indigo" size="header" />
   </a>
 
   <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
@@ -73,16 +70,8 @@ const isCurrent = (href: string) => {
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
     min-height: 44px;
-  }
-  .brand img:first-child {
-    height: 50px;
-    width: auto;
-  }
-  .brand img:last-child {
-    height: 22px;
-    width: auto;
+    text-decoration: none;
   }
 
   .site-nav {
@@ -116,12 +105,6 @@ const isCurrent = (href: string) => {
   @media (max-width: 900px) {
     .site-header {
       gap: 12px 16px;
-    }
-    .brand img:first-child {
-      height: 42px;
-    }
-    .brand img:last-child {
-      height: 19px;
     }
     .menu-toggle:not([hidden]) {
       display: inline-flex;

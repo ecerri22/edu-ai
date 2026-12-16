@@ -46,7 +46,7 @@ const title = isFirst ? copy.title : `${copy.title}, ${t('press.pageTitle', page
         {copy.list.heading}
         {!isFirst && <span class="visually-hidden">, {t('press.pageTitle', pageVars)}</span>}
       </h2>
-      <p class="lead">{copy.list.text}</p>
+      {copy.list.text && <p class="lead">{copy.list.text}</p>}
     </div>
 
     {

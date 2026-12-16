@@ -18,10 +18,11 @@ const wp = await getEntry('workPackages', page.workPackage);
 const facts: [string, string][] = [];
 if (wp) {
   facts.push([t('facts.workPackage'), `${wp.id} ${wp.data.title}, ${wp.data.months}`]);
-  facts.push([t('facts.ledBy'), wp.data.lead]);
+  facts.push([t('facts.ledBy'), wp.data.coLead ? `${wp.data.lead}, ${t('wp.coLedBy')} ${wp.data.coLead}` : wp.data.lead]);
 }
 for (const { label, value } of page.approach.facts) facts.push([label, value]);
 facts.push([t('facts.countryList'), project.countries.join(', ')]);
+const { instruments } = page;
 const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, lang);
 ---
 
@@ -44,15 +45,44 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
     <FactsPanel heading={page.approach.factsHeading} headingId="facts-heading" facts={facts} />
   </section>
 
-  <!-- Steps -->
-  <section class="steps" aria-labelledby="steps-heading">
-    <div class="container steps-inner">
+  <!-- Methodological pillars -->
+  <section class="pillars" aria-labelledby="pillars-heading">
+    <div class="container pillars-inner">
       <div class="intro-row">
-        <h2 id="steps-heading" class="section-title">{page.steps.heading}</h2>
-        <p class="lead">{page.steps.text}</p>
+        <h2 id="pillars-heading" class="section-title">{page.pillars.heading}</h2>
+        <p class="lead">{page.pillars.text}</p>
       </div>
-      <NumberedCards items={page.steps.items} />
+      <NumberedCards items={page.pillars.items} />
     </div>
+  </section>
+
+  <!-- Research instruments -->
+  <section class="instruments container" aria-labelledby="instruments-heading">
+    <div class="intro-row">
+      <h2 id="instruments-heading" class="section-title">{instruments.heading}</h2>
+      <p class="lead">{instruments.text}</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{instruments.instrumentLabel}</th>
+            <th scope="col">{instruments.purposeLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            instruments.items.map((item) => (
+              <tr>
+                <th scope="row">{item.name}</th>
+                <td>{item.purpose}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    {instruments.note && <p class="table-note">{instruments.note}</p>}
   </section>
 
   <!-- Participants -->
@@ -61,19 +91,25 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
       <h2 id="participants-heading" class="section-title">{page.participants.heading}</h2>
       <p class="lead">{page.participants.text}</p>
     </div>
-    <GroupCards items={project.targetGroups} />
+    <GroupCards items={page.participants.items} />
   </section>
 
-  <!-- Ethics -->
-  <section class="split container ethics" aria-labelledby="ethics-heading">
-    <div class="split-main">
-      <h2 id="ethics-heading" class="section-title">{page.ethics.heading}</h2>
-      <p class="lead">{page.ethics.text}</p>
-    </div>
-    <div class="ethics-points">
-      <IconList items={page.ethics.points} />
-    </div>
-  </section>
+  <!-- Ethics (hidden until `ethics.show` is true in methodology-page.json) -->
+  {
+    page.ethics.show && (
+      <section class="split container ethics" aria-labelledby="ethics-heading">
+        <div class="split-main">
+          <h2 id="ethics-heading" class="section-title">
+            {page.ethics.heading}
+          </h2>
+          <p class="lead">{page.ethics.text}</p>
+        </div>
+        <div class="ethics-points">
+          <IconList items={page.ethics.points} />
+        </div>
+      </section>
+    )
+  }
 
   <!-- Findings -->
   <section class="findings" aria-labelledby="findings-heading">
@@ -85,8 +121,9 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
       <p class="lead section-lead">{page.findings.text}</p>
       <WorkPackageResults
         workPackage={page.workPackage}
+        ids={page.findings.results}
         lang={lang}
-        emptyTitle={wp?.data.output}
+        emptyTitle={wp?.data.deliverables[0]?.title}
         emptyText={page.findings.empty}
       />
     </div>
@@ -94,15 +131,66 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
 </BaseLayout>
 
 <style>
-  .steps {
+  .pillars {
     background: var(--pale-sky);
   }
-  .steps-inner {
+  .pillars-inner {
     padding-block: var(--section-space);
   }
 
-  .participants {
+  .instruments {
     padding-top: var(--section-space);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  th,
+  td {
+    padding: 18px 24px;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--surface);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--muted-2);
+  }
+  tbody tr {
+    border-top: 1px solid var(--border);
+  }
+  tbody th {
+    width: 34%;
+    min-width: 9em;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  td {
+    color: var(--muted);
+  }
+  .table-note {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    color: var(--muted-2);
+  }
+  @media (max-width: 720px) {
+    th,
+    td {
+      padding: 14px 16px;
+    }
+  }
+
+  .participants {
+    padding-block: var(--section-space);
   }
 
   .ethics {

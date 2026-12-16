@@ -4,7 +4,7 @@
  * Meant for a pale sky section. `meta` is an optional small line, e.g. timing.
  */
 interface Props {
-  items: { title: string; text: string; meta?: string }[];
+  items: { title: string; text?: string; meta?: string }[];
 }
 
 const { items } = Astro.props;
@@ -19,7 +19,7 @@ const { items } = Astro.props;
         </span>
         <h3>{item.title}</h3>
         {item.meta && <p class="meta">{item.meta}</p>}
-        <p class="text">{item.text}</p>
+        {item.text && <p class="text">{item.text}</p>}
       </li>
     ))
   }
@@ -28,7 +28,7 @@ const { items } = Astro.props;
 <style>
   .numbered-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
     gap: 20px;
     padding: 0;
     list-style: none;

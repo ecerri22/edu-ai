@@ -9,6 +9,7 @@ import FactsPanel from '../components/FactsPanel.astro';
 import NumberedCards from '../components/NumberedCards.astro';
 import GroupCards from '../components/GroupCards.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { formatDate } from '../lib/format';
 
 const lang: Lang = 'en';
 const t = useTranslations(lang);
@@ -20,11 +21,13 @@ const project = (await getEntry('project', 'edu-ai'))!.data;
 const partnerCount = (await getCollection('partners')).length;
 
 const facts: [string, string][] = [
+  [t('facts.title'), project.title],
   [t('facts.programme'), project.programme],
+  [t('facts.call'), project.call],
   [t('facts.projectNumber'), project.projectNumber],
   [t('facts.duration'), project.duration],
-  [t('facts.start'), project.start],
-  [t('facts.end'), project.end],
+  [t('facts.start'), formatDate(project.start, lang)],
+  [t('facts.end'), formatDate(project.end, lang)],
   [t('facts.coordinator'), project.coordinator],
   [t('facts.consortium'), `${partnerCount} ${t('facts.partnersIn')} ${project.countries.length} ${t('facts.countries')}`],
   [t('facts.countryList'), project.countries.join(', ')],
@@ -68,7 +71,7 @@ const facts: [string, string][] = [
       <h2 id="groups-heading" class="section-title">{about.targetGroups.heading}</h2>
       <p class="lead">{about.targetGroups.text}</p>
     </div>
-    <GroupCards items={project.targetGroups} />
+    <GroupCards items={about.targetGroups.items} />
   </section>
 
   <!-- Work packages -->

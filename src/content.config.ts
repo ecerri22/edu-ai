@@ -12,6 +12,12 @@ const iconName = z.enum(['teacher', 'curriculum', 'shield', 'consent', 'lock', '
 
 const dateOrPlaceholder = z.union([z.coerce.date(), z.string()]);
 
+/** Work package ids. Add WP7 here if the project ever gets one. */
+const workPackageId = z.enum(['WP1', 'WP2', 'WP3', 'WP4', 'WP5', 'WP6']);
+
+/** Project month, 1 = the project's start month. */
+const projectMonth = z.number().int().min(1);
+
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: ({ image }) =>
@@ -33,15 +39,25 @@ const results = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      workPackage: z.enum(['WP1', 'WP2', 'WP3', 'WP4', 'WP5']),
+      workPackage: workPackageId,
       type: z.string(),
-      available: dateOrPlaceholder,
+      /** Format as in the application, e.g. "PDF, English, ~40 pages". */
+      format: z.string().optional(),
+      /**
+       * Due month from the application (M1 = start month). Shown as "Month 4"
+       * until the start date is set in project.json, then as a calendar month.
+       */
+      dueMonth: projectMonth,
+      /** Real publication date, once the result is out. Overrides dueMonth. */
+      available: z.coerce.date().optional(),
       /** Path to the PDF in public/, e.g. /files/training-curriculum.pdf */
       file: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverPlaceholder: z.string().optional(),
       summary: z.string(),
+      /** Shown on the homepage (up to three). */
+      featured: z.boolean().default(false),
       order: z.number().default(0),
       lang: z.string().default('en'),
     }),
@@ -69,23 +85,47 @@ const workPackages = defineCollection({
     title: z.string(),
     months: z.string(),
     lead: z.string(),
+    coLead: z.string().optional(),
+    status: z.enum(['planned', 'in-progress', 'done']).default('planned'),
     description: z.string(),
     activities: z.array(z.string()),
-    output: z.string(),
+    /** Public deliverables only. `month` is the due month (M1 = start month). */
+    deliverables: z.array(z.object({ title: z.string(), month: projectMonth })),
+  }),
+});
+
+/** Planned project events (content: src/content/events.json, id = event code, e.g. "E1.1"). */
+const events = defineCollection({
+  loader: file('src/content/events.json'),
+  schema: z.object({
+    title: z.string(),
+    workPackage: workPackageId,
+    host: z.string(),
+    place: z.string(),
+    /** Length in days. */
+    days: z.number().int().min(1),
+    participants: z.number().int().min(1),
+    date: dateOrPlaceholder,
+    status: z.enum(['planned', 'completed']).default('planned'),
   }),
 });
 
 const project = defineCollection({
   loader: file('src/content/project.json'),
   schema: z.object({
+    title: z.string(),
+    acronym: z.string(),
     programme: z.string(),
+    call: z.string(),
     projectNumber: z.string(),
     duration: z.string(),
-    start: z.string(),
-    end: z.string(),
+    /** Real dates (2027-01-01) once known. Result due months are converted from the start date. */
+    start: dateOrPlaceholder,
+    end: dateOrPlaceholder,
     coordinator: z.string(),
     countries: z.array(z.string()),
     targetGroups: z.array(z.string()),
+    secondaryTargetGroups: z.array(z.string()).default([]),
     euGrant: z.string(),
     grantingAuthority: z.string(),
     /** Public contact details, shown in the footer and on the Contact page. */
@@ -176,7 +216,9 @@ const about = defineCollection({
       objectives: headingText.extend({
         items: z.array(z.object({ title: z.string(), text: z.string() })),
       }),
-      targetGroups: headingText,
+      targetGroups: headingText.extend({
+        items: z.array(z.object({ title: z.string(), text: z.string() })),
+      }),
       workPackages: headingText.extend({ linkLabel: z.string() }),
       partners: headingText.extend({ linkLabel: z.string() }),
     }),
@@ -204,6 +246,7 @@ const activitiesPage = defineCollection({
       header: pageHeader(image),
       overview: headingText.extend({ jumpLabel: z.string() }),
       relatedResultsHeading: z.string(),
+      events: headingText,
     }),
 });
 
@@ -227,7 +270,7 @@ const pressPage = defineCollection({
       title: z.string(),
       description: z.string(),
       header: pageHeader(image),
-      list: headingText,
+      list: z.object({ heading: z.string(), text: z.string().optional() }),
     }),
 });
 
@@ -247,14 +290,27 @@ const methodologyPage = defineCollection({
         factsHeading: z.string(),
         facts: z.array(z.object({ label: z.string(), value: z.string() })),
       }),
-      steps: headingText.extend({
-        items: z.array(z.object({ title: z.string(), meta: z.string().optional(), text: z.string() })),
+      pillars: headingText.extend({
+        items: z.array(z.object({ title: z.string(), text: z.string() })),
       }),
-      participants: headingText,
+      instruments: headingText.extend({
+        instrumentLabel: z.string(),
+        purposeLabel: z.string(),
+        items: z.array(z.object({ name: z.string(), purpose: z.string() })),
+        note: z.string().optional(),
+      }),
+      participants: headingText.extend({ items: z.array(z.string()) }),
+      /** Set `show` to true when the ethics and data protection text is ready. */
       ethics: headingText.extend({
+        show: z.boolean().default(false),
         points: z.array(z.object({ icon: iconName, title: z.string(), text: z.string() })),
       }),
-      findings: headingText.extend({ linkLabel: z.string(), empty: z.string() }),
+      /** `results` lists the result ids to show (src/content/results/<id>.md); empty = all of the work package. */
+      findings: headingText.extend({
+        linkLabel: z.string(),
+        empty: z.string(),
+        results: z.array(z.string()).default([]),
+      }),
     }),
 });
 
@@ -274,15 +330,13 @@ const capacityPage = defineCollection({
         factsHeading: z.string(),
         facts: z.array(z.object({ label: z.string(), value: z.string() })),
       }),
-      modules: headingText.extend({
-        items: z.array(z.object({ title: z.string(), meta: z.string().optional(), text: z.string() })),
-      }),
+      topics: headingText.extend({ items: z.array(z.string()) }),
       formats: headingText.extend({
         points: z.array(z.object({ icon: iconName, title: z.string(), text: z.string() })),
       }),
       audience: headingText.extend({ items: z.array(z.string()) }),
       materials: headingText.extend({ linkLabel: z.string(), empty: z.string() }),
-      cta: headingText.extend({ linkLabel: z.string() }),
+      cta: z.object({ heading: z.string(), text: z.string().optional(), linkLabel: z.string() }),
     }),
 });
 
@@ -294,12 +348,7 @@ const contactPage = defineCollection({
       title: z.string(),
       description: z.string(),
       header: pageHeader(image),
-      /** Extra coordinator details for the Contact page; email and address live in project.json. */
-      coordinator: z.object({
-        contactPerson: z.string(),
-        phone: z.string(),
-      }),
-      partners: headingText.extend({ linkLabel: z.string() }),
+      partners: z.object({ heading: z.string(), linkLabel: z.string() }),
       /** Social media profiles, e.g. { "label": "LinkedIn", "url": "https://…" }. Hidden while empty. */
       social: z.object({
         heading: z.string(),
@@ -326,6 +375,7 @@ export const collections = {
   results,
   partners,
   workPackages,
+  events,
   project,
   slides,
   home,

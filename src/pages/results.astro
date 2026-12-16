@@ -1,19 +1,18 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ResultCard from '../components/ResultCard.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { getWorkPackages } from '../lib/workPackages';
+import { getResults } from '../lib/results';
 
 const lang: Lang = 'en';
 const t = useTranslations(lang);
 
 const page = (await getEntry('resultsPage', lang))!.data;
 const workPackages = await getWorkPackages();
-const results = (await getCollection('results', ({ data }) => data.lang === lang)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const results = await getResults(lang);
 const countText = (count: number) =>
   count === 1 ? t('results.countOne') : t('results.countMany', { count });
 ---

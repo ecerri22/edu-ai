@@ -1,0 +1,123 @@
+[
+  {
+    "id": "E1.1",
+    "title": "Kick-off meeting",
+    "workPackage": "WP1",
+    "host": "University of Nigeria, Nsukka",
+    "place": "Nsukka, Nigeria",
+    "days": 2,
+    "participants": 18,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E1.2",
+    "title": "Steering Committee meetings",
+    "workPackage": "WP1",
+    "host": "University of Nigeria, Nsukka",
+    "place": "Online",
+    "days": 1,
+    "participants": 9,
+    "date": "[dates]",
+    "status": "planned"
+  },
+  {
+    "id": "E2.1",
+    "title": "Needs analysis workshop",
+    "workPackage": "WP2",
+    "host": "Universitat de València",
+    "place": "Valencia, Spain",
+    "days": 2,
+    "participants": 18,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E2.2",
+    "title": "Validation workshop",
+    "workPackage": "WP2",
+    "host": "Universitat de València",
+    "place": "Online",
+    "days": 1,
+    "participants": 15,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E3.1",
+    "title": "Curriculum design workshop",
+    "workPackage": "WP3",
+    "host": "University of Elbasan",
+    "place": "Elbasan, Albania",
+    "days": 2,
+    "participants": 18,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E3.2",
+    "title": "Internal validation meeting",
+    "workPackage": "WP3",
+    "host": "Kolegji Universitar REALD",
+    "place": "Vlorë, Albania",
+    "days": 1,
+    "participants": 15,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E4.1",
+    "title": "Staff training workshop",
+    "workPackage": "WP4",
+    "host": "Università degli Studi di Palermo",
+    "place": "Palermo, Italy",
+    "days": 3,
+    "participants": 30,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E4.2",
+    "title": "Pilot support meeting",
+    "workPackage": "WP4",
+    "host": "Federal University Otuoke",
+    "place": "Online",
+    "days": 1,
+    "participants": 18,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E5.1",
+    "title": "National dissemination event",
+    "workPackage": "WP5",
+    "host": "RIFE",
+    "place": "Elbasan, Albania",
+    "days": 1,
+    "participants": 40,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E5.3",
+    "title": "Global Forum on Ethical AI in Higher Education",
+    "workPackage": "WP5",
+    "host": "RIFE",
+    "place": "Hybrid (EU/Nigeria)",
+    "days": 2,
+    "participants": 80,
+    "date": "[date]",
+    "status": "planned"
+  },
+  {
+    "id": "E6.1",
+    "title": "Quality and sustainability meeting",
+    "workPackage": "WP6",
+    "host": "Università degli Studi di Palermo",
+    "place": "Palermo, Italy",
+    "days": 2,
+    "participants": 18,
+    "date": "[date]",
+    "status": "planned"
+  }
+]

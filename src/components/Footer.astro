@@ -1,8 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import treeWhite from '../assets/brand/tree-white.png';
-import wordmarkWhite from '../assets/brand/wordmark-white.png';
+import Logo from './Logo.astro';
 import EuEmblem from './EuEmblem.astro';
 import ContactBlock from './ContactBlock.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
@@ -26,14 +24,12 @@ const year = new Date().getFullYear();
         showContact ? (
           <ContactBlock lang={lang} variant="dark" headingId="footer-contact-heading">
             <div class="brand">
-              <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
-              <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
+              <Logo lang={lang} tone="white" size="footer" />
             </div>
           </ContactBlock>
         ) : (
           <div class="brand brand--alone">
-            <Image src={treeWhite} alt="" height={48} densities={[1, 2]} />
-            <Image src={wordmarkWhite} alt={t('site.name')} height={21} densities={[1, 2]} />
+            <Logo lang={lang} tone="white" size="footer" />
           </div>
         )
       }
@@ -74,14 +70,6 @@ const year = new Date().getFullYear();
   }
   .brand--alone {
     margin-top: 0;
-  }
-  .brand img:first-child {
-    height: 48px;
-    width: auto;
-  }
-  .brand img:last-child {
-    height: 21px;
-    width: auto;
   }
 
   .funding {

@@ -13,12 +13,8 @@ const page = (await getEntry('contactPage', lang))!.data;
 const partners = await getPartners();
 const coordinator = partners.find((p) => p.data.isCoordinator);
 const others = partners.filter((p) => !p.data.isCoordinator);
-const { contactPerson, phone } = page.coordinator;
 
-const extra: { label: string; value: string; href?: string }[] = [
-  { label: t('contact.person'), value: contactPerson },
-  { label: t('contact.phone'), value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}` },
-];
+const extra: { label: string; value: string; href?: string }[] = [];
 if (coordinator?.data.website) {
   extra.push({
     label: t('contact.website'),
@@ -56,7 +52,6 @@ if (coordinator?.data.website) {
               {page.partners.linkLabel}
             </a>
           </div>
-          <p class="lead section-lead">{page.partners.text}</p>
           <ul class="partner-contacts">
             {others.map((partner) => (
               <li>

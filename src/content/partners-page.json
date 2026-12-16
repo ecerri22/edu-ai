@@ -1,16 +1,16 @@
 {
   "en": {
     "title": "Partners",
-    "description": "[One-sentence description of the EDU AI partnership for search engines.]",
+    "description": "The nine EDUAI-Global partners: universities and organisations from Nigeria, Albania, Spain and Italy, coordinated by the University of Nigeria, Nsukka.",
     "header": {
       "kicker": "Partners",
-      "heading": "The organisations behind EDU AI",
-      "text": "[Two sentences on how the partners complement each other.]",
+      "heading": "The organisations behind EDUAI-Global",
+      "text": "Universities in Albania and Nigeria work with partners in Spain and Italy who bring tested models for quality assurance, curriculum design and governance.",
       "imagePlaceholder": "Photo: partners at a project meeting"
     },
     "consortium": {
       "heading": "The consortium",
-      "text": "[One sentence on the mix of vocational schools, research and training organisations in the partnership.]"
+      "text": "Public and private universities, a research and innovation organisation and an education association, coordinated by the University of Nigeria, Nsukka."
     }
   }
 }

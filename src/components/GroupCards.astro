@@ -1,22 +1,36 @@
 ---
-/** Bordered cards with a people icon, one per group (e.g. project target groups). */
+/**
+ * Bordered cards with a people icon, one per group (e.g. project target groups).
+ * An item is a name, or a name with a sentence on what the group gains.
+ */
+type Group = string | { title: string; text?: string };
+
 interface Props {
-  items: string[];
+  items: Group[];
 }
 
 const { items } = Astro.props;
+const groups = items.map((item) => (typeof item === 'string' ? { title: item, text: undefined } : item));
+const hasText = groups.some((g) => g.text);
 ---
 
-<ul class="group-cards">
+<ul class:list={['group-cards', { 'group-cards--text': hasText }]}>
   {
-    items.map((group) => (
+    groups.map((group) => (
       <li>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="9" cy="8" r="3.5" />
           <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" />
           <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2" />
         </svg>
-        {group}
+        {group.text ? (
+          <div>
+            <h3>{group.title}</h3>
+            <p>{group.text}</p>
+          </div>
+        ) : (
+          group.title
+        )}
       </li>
     ))
   }
@@ -44,5 +58,22 @@ const { items } = Astro.props;
   svg {
     flex: none;
     color: var(--deep-sky);
+  }
+
+  /* Cards with a sentence: icon at the top, text below the name. */
+  .group-cards--text li {
+    align-items: flex-start;
+  }
+  h3 {
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  p {
+    margin-top: 6px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--muted);
   }
 </style>

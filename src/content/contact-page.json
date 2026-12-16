@@ -1,24 +1,19 @@
 {
   "en": {
     "title": "Contact",
-    "description": "[One-sentence description: how to contact the EDU AI project team, for search engines.]",
+    "description": "How to contact the EDUAI-Global project team and the partners in Nigeria, Albania, Spain and Italy.",
     "header": {
       "kicker": "Contact",
-      "heading": "Get in touch with the EDU AI team",
-      "text": "[Two sentences inviting schools, trainers, journalists and policy makers to get in touch.]",
+      "heading": "Get in touch with the EDUAI-Global team",
+      "text": "Questions about the project, its events or its results? Write to the project team by email.",
       "imagePlaceholder": "Photo: the project team"
     },
-    "coordinator": {
-      "contactPerson": "[Name, role]",
-      "phone": "[+00 000 000 000]"
-    },
     "partners": {
-      "heading": "Contacts in each country",
-      "text": "[One sentence: for questions about activities in a country, contact the partner there.]",
+      "heading": "Partners in each country",
       "linkLabel": "More about the partners"
     },
     "social": {
-      "heading": "Follow EDU AI",
+      "heading": "Follow EDUAI-Global",
       "links": []
     }
   }

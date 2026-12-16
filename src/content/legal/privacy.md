@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
-description: How the EDU AI website handles personal data, and your rights.
-intro: This page explains which personal data the EDU AI website processes, why, and what your rights are.
+description: How the EDUAI-Global website handles personal data, and your rights.
+intro: This page explains which personal data the EDUAI-Global website processes, why, and what your rights are.
 updated: "[date]"
 ---
 

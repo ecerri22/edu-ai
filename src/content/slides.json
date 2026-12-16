@@ -1,29 +1,29 @@
 [
   {
     "id": "slide-1",
-    "kicker": "Erasmus+ project, 2026 to 2029",
-    "title": "Preparing vocational education for artificial intelligence",
-    "text": "[One sentence on what EDU AI does and for whom.]",
+    "kicker": "Erasmus+ Capacity Building in Higher Education",
+    "title": "Ethical AI for universities in Albania and Nigeria",
+    "text": "EDUAI-Global helps universities use artificial intelligence in a responsible, inclusive and pedagogically sound way.",
     "ctaLabel": "About the project",
     "link": "/about/",
-    "imagePlaceholder": "Hero photo: teachers and students using AI in a workshop"
+    "imagePlaceholder": "Hero photo: university staff and students working with AI"
   },
   {
     "id": "slide-2",
-    "kicker": "[Kicker for slide 2]",
-    "title": "[Headline for slide 2]",
-    "text": "[One sentence for slide 2.]",
-    "ctaLabel": "Read the research",
+    "kicker": "Joint needs analysis",
+    "title": "How is AI used in your university today?",
+    "text": "Partner universities are mapping current AI use, governance gaps and staff needs.",
+    "ctaLabel": "Read about the research",
     "link": "/methodology/",
-    "imagePlaceholder": "Hero photo for slide 2"
+    "imagePlaceholder": "Hero photo: needs analysis workshop"
   },
   {
     "id": "slide-3",
-    "kicker": "[Kicker for slide 3]",
-    "title": "[Headline for slide 3]",
-    "text": "[One sentence for slide 3.]",
-    "ctaLabel": "See the results",
-    "link": "/results/",
-    "imagePlaceholder": "Hero photo for slide 3"
+    "kicker": "Planned for the final months of the project",
+    "title": "Global Forum on Ethical AI in Higher Education",
+    "text": "A cross-regional forum bringing together universities, policymakers and employers to discuss the project results.",
+    "ctaLabel": "See activities",
+    "link": "/activities/#events",
+    "imagePlaceholder": "Hero photo: forum audience"
   }
 ]

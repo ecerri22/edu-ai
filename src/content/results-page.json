@@ -1,16 +1,16 @@
 {
   "en": {
     "title": "Results",
-    "description": "[One-sentence description of the EDU AI results for search engines.]",
+    "description": "Public results of EDUAI-Global: needs analysis, ethical AI governance frameworks, modernised syllabi, the EDUAI Toolkit, policy recommendations and more.",
     "header": {
       "kicker": "Results",
       "heading": "Results you will be able to use",
-      "text": "[Two sentences on what the project produces, who it is for and that everything is free to download.]",
-      "imagePlaceholder": "Photo: a teacher using EDU AI materials in class"
+      "text": "Eleven public results, from the joint needs analysis to policy recommendations, for universities, staff and policymakers. Each one is published here when it is ready.",
+      "imagePlaceholder": "Photo: a lecturer using EDUAI-Global materials in class"
     },
     "list": {
       "heading": "All results",
-      "text": "[One sentence: results are published here as each work package finishes them.]"
+      "text": "Results are published here as each work package finishes them. Until then, the month shows when each one is due."
     }
   }
 }

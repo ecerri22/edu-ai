@@ -3,22 +3,25 @@
  * Results of one work package as download cards, or a "coming soon" panel
  * naming the expected output while none are published.
  */
-import { getCollection } from 'astro:content';
 import ResultCard from './ResultCard.astro';
 import type { Lang } from '../i18n/ui';
+import { getResults } from '../lib/results';
 
 interface Props {
   workPackage: string;
   lang?: Lang;
+  /** Only these result ids (file names in src/content/results). Empty = all results of the work package. */
+  ids?: string[];
   /** Shown while no results exist: bold line (e.g. the expected output) and a sentence. */
   emptyTitle?: string;
   emptyText: string;
 }
 
-const { workPackage, lang = 'en', emptyTitle, emptyText } = Astro.props;
-const results = (
-  await getCollection('results', ({ data }) => data.lang === lang && data.workPackage === workPackage)
-).sort((a, b) => a.data.order - b.data.order);
+const { workPackage, lang = 'en', ids = [], emptyTitle, emptyText } = Astro.props;
+const results = await getResults(
+  lang,
+  ({ id, data }) => data.workPackage === workPackage && (ids.length === 0 || ids.includes(id)),
+);
 ---
 
 {

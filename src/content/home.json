@@ -1,32 +1,44 @@
 {
   "en": {
     "intro": {
-      "heading": "A European partnership helping vocational schools teach with AI, and teach about it.",
-      "text": "[Short description of the project: the problem it answers, what the partners will build and who benefits.]",
+      "heading": "A cross-regional partnership helping universities in Albania and Nigeria use AI ethically, inclusively and with a clear purpose.",
+      "text": "AI, and especially generative AI, is already used in universities to prepare learning materials, give feedback, translate, code and support research. But adoption is moving much faster than universities' capacity to manage it with clear policies, ethical safeguards and good teaching practice. EDUAI-Global brings together nine partners from Nigeria, Albania, Spain and Italy to close this gap. Over 24 months, partner universities will adopt institutional ethical AI frameworks, modernise selected courses, train academic and administrative staff, and pilot AI-supported teaching, with policy dialogue that carries the results beyond the consortium.",
       "linkLabel": "More about the project"
     },
     "explainer": {
-      "heading": "What is AI in vocational education?",
-      "text": "[Plain explainer: how AI tools are already part of many trades and workplaces, and what that means for the way vocational schools train people.]",
-      "imagePlaceholder": "Photo: a learner working with an AI tool",
+      "heading": "What is ethical AI in higher education?",
+      "text": "The main challenge is not the technology but the institutions and the people using it. Most universities do not yet have clear rules on AI use, data protection, accountability and academic integrity, and staff rarely receive structured training on using AI responsibly in teaching and assessment. Without this, AI can produce biased results, weaken academic integrity, create privacy problems and widen digital inequalities. EDUAI-Global helps universities move from informal, individual use of AI to structured, ethical and quality-oriented practice.",
+      "imagePlaceholder": "Photo: university staff discussing AI in teaching",
       "points": [
-        { "icon": "teacher", "title": "Skilled, confident teachers", "text": "[How teachers and trainers will benefit.]" },
-        { "icon": "curriculum", "title": "Curricula that match the workplace", "text": "[How programmes will change.]" },
-        { "icon": "shield", "title": "Safe and fair use", "text": "[How ethics and data protection are covered.]" }
+        {
+          "icon": "shield",
+          "title": "Clear institutional rules",
+          "text": "Ethical AI governance frameworks adopted by partner universities: principles, roles, procedures and links to quality assurance."
+        },
+        {
+          "icon": "teacher",
+          "title": "Confident, skilled staff",
+          "text": "Training for academic and administrative staff on ethical, inclusive and effective use of AI in teaching and assessment."
+        },
+        {
+          "icon": "curriculum",
+          "title": "Graduates ready for AI-enabled work",
+          "text": "Modernised courses that build critical AI literacy and responsible use, across disciplines, not only in technical fields."
+        }
       ]
     },
     "workPackages": { "heading": "Work packages", "linkLabel": "See all activities" },
     "results": { "heading": "Results you will be able to use" },
     "impact": {
       "heading": "Expected impact",
-      "text": "[One sentence on the long-term change the partners want to see.]",
+      "text": "Targets for the end of the project, in month 24.",
       "items": [
-        "[More VET teachers using AI with confidence]",
-        "[AI skills built into partner curricula]",
-        "[Clear guidance on ethical use of AI]",
-        "[Stronger links between schools and employers]",
-        "[Open materials others can reuse]",
-        "[Recommendations for policy makers]"
+        "4 universities formally adopt ethical AI governance frameworks",
+        "6 new or modernised courses integrating responsible AI",
+        "At least 120 academic and administrative staff trained",
+        "At least 1,000 students take part in AI-supported learning pilots",
+        "1 policy recommendations document and at least 3 dialogue events",
+        "At least 80% participant satisfaction with trainings and pilots"
       ]
     },
     "news": { "heading": "News and events", "linkLabel": "All news" }

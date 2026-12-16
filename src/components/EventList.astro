@@ -1,0 +1,157 @@
+---
+/**
+ * Project events as cards (content: src/content/events.json), in file order.
+ * Each card shows code, work package, status, host, place, date, length and
+ * number of participants. The work package badge links to its section on the
+ * Activities page.
+ */
+import { getCollection } from 'astro:content';
+import { formatDate } from '../lib/format';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  /** Heading level of each event title. */
+  headingLevel?: 'h3' | 'h4';
+}
+
+const { lang, headingLevel: Heading = 'h3' } = Astro.props;
+const t = useTranslations(lang);
+const events = await getCollection('events');
+const days = (n: number) => (n === 1 ? t('events.dayOne') : t('events.dayMany', { count: n }));
+---
+
+<ul class="event-list">
+  {
+    events.map((event) => {
+      const { title, workPackage, host, place, date, days: length, participants, status } = event.data;
+      return (
+        <li class="event" id={`event-${event.id.toLowerCase().replace('.', '-')}`}>
+          <p class="tags">
+            <span class="code">
+              <span class="visually-hidden">{t('events.code')} </span>
+              {event.id}
+            </span>
+            <a class="wp" href={localizePath(`/activities/#${workPackage.toLowerCase()}`, lang)}>
+              {workPackage}
+            </a>
+            <span class:list={['status', `status--${status}`]}>{t(`events.${status}`)}</span>
+          </p>
+          <Heading class="title">{title}</Heading>
+          <dl>
+            <div>
+              <dt>{t('events.host')}</dt>
+              <dd>{host}</dd>
+            </div>
+            <div>
+              <dt>{t('events.place')}</dt>
+              <dd>{place}</dd>
+            </div>
+            <div>
+              <dt>{t('events.date')}</dt>
+              <dd>{formatDate(date, lang)}</dd>
+            </div>
+            <div>
+              <dt>{t('events.duration')}</dt>
+              <dd>{days(length)}</dd>
+            </div>
+            <div>
+              <dt>{t('events.participants')}</dt>
+              <dd>{participants}</dd>
+            </div>
+          </dl>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .event {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: var(--white);
+    scroll-margin-top: 24px;
+  }
+  .event:target {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .code {
+    color: var(--muted-2);
+  }
+  .wp,
+  .status {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+  }
+  .wp {
+    background: var(--pale-sky);
+    color: var(--deep-sky);
+    text-decoration: none;
+  }
+  .wp:hover {
+    text-decoration: underline;
+  }
+  .status {
+    margin-left: auto;
+    border: 1.5px solid #c5cbe0;
+    color: var(--ink);
+  }
+  .status--completed {
+    border-color: var(--indigo);
+    background: var(--indigo);
+    color: var(--white);
+  }
+
+  .title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9375rem;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
+  dt {
+    color: var(--muted-2);
+  }
+  dd {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 720px) {
+    .event {
+      padding: 24px;
+    }
+  }
+</style>

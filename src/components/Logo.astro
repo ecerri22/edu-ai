@@ -1,0 +1,51 @@
+---
+/**
+ * TEMPORARY text logo: "EDUAI-Global" in Red Hat Display bold.
+ * When the real logo arrives, replace the markup below (e.g. with an
+ * <Image> from astro:assets) and keep the props, so Header and Footer
+ * need no changes.
+ *
+ * tone="indigo" on white backgrounds (header), tone="white" on the indigo footer.
+ * The text is the accessible name; inside a link that has its own
+ * aria-label, it is read once as part of that label.
+ */
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  tone?: 'indigo' | 'white';
+  size?: 'header' | 'footer';
+}
+
+const { lang, tone = 'indigo', size = 'header' } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<span class:list={['logo', `logo--${tone}`, `logo--${size}`]}>{t('site.name')}</span>
+
+<style>
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo--indigo {
+    color: var(--indigo);
+  }
+  .logo--white {
+    color: var(--white);
+  }
+  .logo--header {
+    font-size: 1.75rem;
+  }
+  .logo--footer {
+    font-size: 1.5rem;
+  }
+  @media (max-width: 720px) {
+    .logo--header {
+      font-size: 1.5rem;
+    }
+  }
+</style>

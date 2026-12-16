@@ -2,11 +2,11 @@
 /**
  * A project result. The compact version (homepage) shows cover, title and
  * summary. The detailed version (Results page) adds the work package, type,
- * and a PDF download link once `file` is set, otherwise the availability date.
+ * format, and a PDF download link once `file` is set, otherwise when it is due.
  */
 import type { CollectionEntry } from 'astro:content';
 import PhotoSlot from './PhotoSlot.astro';
-import { formatMonth } from '../lib/format';
+import { resultAvailability } from '../lib/results';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -18,8 +18,8 @@ interface Props {
 
 const { entry, lang, headingLevel: Heading = 'h3', detailed = false } = Astro.props;
 const t = useTranslations(lang);
-const { title, summary, available, cover, coverAlt, coverPlaceholder, workPackage, type, file } = entry.data;
-const availableText = `${t('results.available')} ${formatMonth(available, lang)}`;
+const { title, summary, cover, coverAlt, coverPlaceholder, workPackage, type, format, file } = entry.data;
+const availableText = await resultAvailability(entry, lang);
 ---
 
 <article class:list={['result-card', { 'result-card--detailed': detailed }]} id={detailed ? entry.id : undefined}>
@@ -35,6 +35,11 @@ const availableText = `${t('results.available')} ${formatMonth(available, lang)}
     )
   }
   <Heading class="title">{title}</Heading>
+  {
+    detailed && format && (
+      <p class="format">{format}</p>
+    )
+  }
   {
     detailed ? (
       <>
@@ -97,6 +102,11 @@ const availableText = `${t('results.available')} ${formatMonth(available, lang)}
     align-items: center;
     gap: 6px 12px;
     font-size: 0.875rem;
+    color: var(--muted-2);
+  }
+  .format {
+    margin-top: -6px;
+    font-size: 0.9375rem;
     color: var(--muted-2);
   }
   .wp {

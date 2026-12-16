@@ -1,18 +1,22 @@
 {
   "en": {
     "title": "Activities",
-    "description": "[One-sentence description of the EDU AI work plan for search engines.]",
+    "description": "The EDUAI-Global work plan: six work packages over 24 months, from needs analysis and governance frameworks to training, pilots and policy dialogue.",
     "header": {
       "kicker": "Activities",
       "heading": "How the work is organised",
-      "text": "[Two sentences on how the project moves from research to curriculum, training and sharing the results.]",
-      "imagePlaceholder": "Photo: teachers at a project workshop"
+      "text": "The project moves from a joint needs analysis and governance frameworks to modernised courses, staff training and pilots. Dissemination, policy dialogue and quality assurance run alongside.",
+      "imagePlaceholder": "Photo: university staff at a project workshop"
     },
     "overview": {
-      "heading": "Five work packages",
-      "text": "[One sentence: the project runs in five work packages over 36 months, each led by a partner.]",
+      "heading": "Six work packages",
+      "text": "The project runs in six work packages over 24 months. Each is led by one partner and co-led by another.",
       "jumpLabel": "Go to a work package"
     },
-    "relatedResultsHeading": "Results from this work package"
+    "relatedResultsHeading": "Results from this work package",
+    "events": {
+      "heading": "Events",
+      "text": "Meetings, workshops and public events planned in the partner countries and online. Dates will be added as they are confirmed."
+    }
   }
 }

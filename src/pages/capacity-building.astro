@@ -3,7 +3,6 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FactsPanel from '../components/FactsPanel.astro';
-import NumberedCards from '../components/NumberedCards.astro';
 import IconList from '../components/IconList.astro';
 import GroupCards from '../components/GroupCards.astro';
 import WorkPackageResults from '../components/WorkPackageResults.astro';
@@ -19,7 +18,7 @@ const wp = await getEntry('workPackages', page.workPackage);
 const facts: [string, string][] = [];
 if (wp) {
   facts.push([t('facts.workPackage'), `${wp.id} ${wp.data.title}, ${wp.data.months}`]);
-  facts.push([t('facts.ledBy'), wp.data.lead]);
+  facts.push([t('facts.ledBy'), wp.data.coLead ? `${wp.data.lead}, ${t('wp.coLedBy')} ${wp.data.coLead}` : wp.data.lead]);
 }
 for (const { label, value } of page.approach.facts) facts.push([label, value]);
 
@@ -45,14 +44,16 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
     <FactsPanel heading={page.approach.factsHeading} headingId="facts-heading" facts={facts} />
   </section>
 
-  <!-- Modules -->
-  <section class="modules" aria-labelledby="modules-heading">
-    <div class="container modules-inner">
+  <!-- Training topics -->
+  <section class="topics" aria-labelledby="topics-heading">
+    <div class="container topics-inner">
       <div class="intro-row">
-        <h2 id="modules-heading" class="section-title">{page.modules.heading}</h2>
-        <p class="lead">{page.modules.text}</p>
+        <h2 id="topics-heading" class="section-title">{page.topics.heading}</h2>
+        <p class="lead">{page.topics.text}</p>
       </div>
-      <NumberedCards items={page.modules.items} />
+      <ul class="topic-list">
+        {page.topics.items.map((topic) => <li>{topic}</li>)}
+      </ul>
     </div>
   </section>
 
@@ -87,7 +88,7 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
       <WorkPackageResults
         workPackage={page.workPackage}
         lang={lang}
-        emptyTitle={wp?.data.output}
+        emptyTitle={wp?.data.deliverables[0]?.title}
         emptyText={page.materials.empty}
       />
     </div>
@@ -102,11 +103,28 @@ const wpHref = localizePath(`/activities/#${page.workPackage.toLowerCase()}`, la
 </BaseLayout>
 
 <style>
-  .modules {
+  .topics {
     background: var(--pale-sky);
   }
-  .modules-inner {
+  .topics-inner {
     padding-block: var(--section-space);
+  }
+  .topic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .topic-list li {
+    padding: 24px 24px 24px 28px;
+    border-left: 4px solid var(--deep-sky);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.3;
   }
 
   .formats {

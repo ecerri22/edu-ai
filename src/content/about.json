@@ -1,44 +1,78 @@
 {
   "en": {
     "title": "About the project",
-    "description": "[One-sentence description of the EDU AI project for search engines.]",
+    "description": "EDUAI-Global helps universities in Albania and Nigeria use AI in an ethical, responsible, inclusive and pedagogically effective way. Erasmus+ CBHE, 24 months, 9 partners.",
     "header": {
       "kicker": "About the project",
-      "heading": "Why EDU AI, and what it will change",
-      "text": "[Two sentences on the purpose of the project and who it is for.]",
+      "heading": "Why EDUAI-Global, and what it will change",
+      "text": "Empowering Digital Universities through AI Ethics in Cross-Regional Education Systems. A 24-month Erasmus+ project that helps universities in Albania and Nigeria govern and use AI ethically, with support from partners in Spain and Italy.",
       "imagePlaceholder": "Photo: project partners working together"
     },
     "background": {
       "heading": "Why the project is needed",
       "paragraphs": [
-        "[The challenge: how AI is changing work in the trades and professions that vocational schools train for.]",
-        "[What is missing today in teacher training, curricula and guidance, and why it matters for learners.]",
-        "[How EDU AI answers this, in one or two sentences.]"
+        "AI is influencing higher education very quickly, but universities' capacity to govern it has not kept pace. UNESCO stresses that generative AI in education needs a human-centred approach, with governance that protects learners' privacy and accountability and makes AI use educationally meaningful.",
+        "In Albania and Nigeria the challenge is especially visible because digital transformation is ongoing but uneven. In 2023 about 83% of Albania's population used the internet, compared with around 39% in Nigeria. AI introduced without inclusion measures can create new inequalities. The Western Balkans still show gaps in advanced digital skills and AI adoption, while Nigerian universities face infrastructure gaps, uneven connectivity and a shortage of trained educators.",
+        "Albania and Nigeria face a similar situation – fast AI uptake, limited governance, uneven readiness – under different conditions. This makes cross-regional learning valuable. EU partners support the process with tested models for quality assurance, curriculum design and governance."
       ],
       "factsHeading": "Project at a glance"
     },
     "objectives": {
       "heading": "Objectives",
-      "text": "[One sentence introducing the project objectives.]",
+      "text": "To strengthen the institutional capacity of participating universities in Albania and Nigeria to implement AI in higher education in an ethical, responsible, inclusive and pedagogically effective way, through governance frameworks, targeted curriculum modernisation and structured staff capacity building, linked to employability and policy dialogue.",
       "items": [
-        { "title": "[Objective 1]", "text": "[What the partners will do and what will be different afterwards.]" },
-        { "title": "[Objective 2]", "text": "[What the partners will do and what will be different afterwards.]" },
-        { "title": "[Objective 3]", "text": "[What the partners will do and what will be different afterwards.]" },
-        { "title": "[Objective 4]", "text": "[What the partners will do and what will be different afterwards.]" }
+        {
+          "title": "Ethical AI governance",
+          "text": "Develop and adopt institutional ethical and governance frameworks for AI use in participating universities in Albania and Nigeria."
+        },
+        {
+          "title": "Modernised curricula",
+          "text": "Modernise selected curricula by integrating responsible and pedagogically sound AI-supported teaching and learning."
+        },
+        {
+          "title": "Staff competences",
+          "text": "Strengthen the competences of academic and administrative staff in ethical, inclusive and effective use of AI."
+        },
+        {
+          "title": "Student employability and AI literacy",
+          "text": "Enhance student employability and AI literacy through pilot AI-supported learning activities aligned with labour-market needs."
+        },
+        {
+          "title": "Cross-regional cooperation",
+          "text": "Promote cross-regional cooperation and policy dialogue on ethical AI in higher education between Albania, Nigeria and EU partners."
+        }
       ]
     },
     "targetGroups": {
       "heading": "Who the project is for",
-      "text": "[One sentence on who will take part in and benefit from EDU AI.]"
+      "text": "The project works with staff and students in partner universities, and with the people who shape higher education policy and practice.",
+      "items": [
+        {
+          "title": "Academic staff",
+          "text": "Move from individual, unstructured AI use to informed, ethical and pedagogically sound practice."
+        },
+        {
+          "title": "Administrative and management staff",
+          "text": "Clearer rules and responsibilities for AI use, linked to quality assurance."
+        },
+        {
+          "title": "Students",
+          "text": "AI literacy and responsible-use skills for the labour market, in a fair and transparent learning environment."
+        },
+        {
+          "title": "Policymakers, accreditation bodies and employers",
+          "text": "Tested models and evidence to support future reforms."
+        }
+      ]
     },
     "workPackages": {
       "heading": "How the work is organised",
-      "text": "[One sentence: the project runs in five work packages, each led by a partner.]",
+      "text": "The project runs in six work packages over 24 months. Each is led by one partner and co-led by another.",
       "linkLabel": "See all activities"
     },
     "partners": {
       "heading": "The partnership",
-      "text": "[One sentence on the mix of schools, research and training organisations in the consortium.]",
+      "text": "Nine partners from Nigeria, Albania, Spain and Italy: public and private universities, a research and innovation organisation and an education association.",
       "linkLabel": "Meet the partners"
     }
   }

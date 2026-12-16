@@ -1,16 +1,15 @@
 {
   "en": {
     "title": "Press",
-    "description": "[One-sentence description of EDU AI news and events for search engines.]",
+    "description": "News and events from EDUAI-Global, the Erasmus+ project on ethical AI in higher education.",
     "header": {
       "kicker": "Press",
       "heading": "News and events",
-      "text": "[Two sentences on what is published here: partner meetings, events, surveys and new results.]",
-      "imagePlaceholder": "Photo: EDU AI at an event"
+      "text": "News from the EDUAI-Global partners: meetings, workshops, the Global Forum and new results.",
+      "imagePlaceholder": "Photo: EDUAI-Global at an event"
     },
     "list": {
-      "heading": "Latest news",
-      "text": "[One sentence inviting journalists and schools to get in touch by email.]"
+      "heading": "Latest news"
     }
   }
 }

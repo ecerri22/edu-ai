@@ -1,21 +1,21 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import WorkPackageDetail from '../components/WorkPackageDetail.astro';
-import { localizePath, useTranslations, type Lang } from '../i18n/ui';
-import { formatMonth } from '../lib/format';
+import EventList from '../components/EventList.astro';
+import { localizePath, type Lang } from '../i18n/ui';
+import { getResults, resultAvailability } from '../lib/results';
 import { getWorkPackages } from '../lib/workPackages';
 
 const lang: Lang = 'en';
-const t = useTranslations(lang);
 
 const page = (await getEntry('activitiesPage', lang))!.data;
 const workPackages = await getWorkPackages();
-const results = (await getCollection('results', ({ data }) => data.lang === lang)).sort(
-  (a, b) => a.data.order - b.data.order,
+const results = await Promise.all(
+  (await getResults(lang)).map(async (entry) => ({ entry, availability: await resultAvailability(entry, lang) })),
 );
-const resultsFor = (wpId: string) => results.filter((r) => r.data.workPackage === wpId);
+const resultsFor = (wpId: string) => results.filter((r) => r.entry.data.workPackage === wpId);
 const anchor = (wpId: string) => wpId.toLowerCase();
 ---
 
@@ -46,6 +46,9 @@ const anchor = (wpId: string) => wpId.toLowerCase();
               </li>
             ))
           }
+          <li>
+            <a href="#events">{page.events.heading}</a>
+          </li>
         </ul>
       </nav>
     </section>
@@ -55,17 +58,15 @@ const anchor = (wpId: string) => wpId.toLowerCase();
         const related = resultsFor(wp.id);
         return (
           <section class="wp" id={anchor(wp.id)} aria-labelledby={`${anchor(wp.id)}-title`}>
-            <WorkPackageDetail entry={wp} lang={lang} level={2} headingId={`${anchor(wp.id)}-title`}>
+            <WorkPackageDetail entry={wp} lang={lang} level={2} headingId={`${anchor(wp.id)}-title`} showStatus>
               {related.length > 0 && (
                 <div class="related">
                   <h3>{page.relatedResultsHeading}</h3>
                   <ul>
-                    {related.map((result) => (
+                    {related.map(({ entry, availability }) => (
                       <li>
-                        <a href={localizePath(`/results/#${result.id}`, lang)}>{result.data.title}</a>
-                        <span class="available">
-                          {t('results.available')} {formatMonth(result.data.available, lang)}
-                        </span>
+                        <a href={localizePath(`/results/#${entry.id}`, lang)}>{entry.data.title}</a>
+                        <span class="available">{availability}</span>
                       </li>
                     ))}
                   </ul>
@@ -77,6 +78,16 @@ const anchor = (wpId: string) => wpId.toLowerCase();
       })
     }
   </div>
+
+  <section class="events" id="events" aria-labelledby="events-heading">
+    <div class="container events-inner">
+      <div class="intro-row">
+        <h2 id="events-heading" class="section-title">{page.events.heading}</h2>
+        <p class="lead">{page.events.text}</p>
+      </div>
+      <EventList lang={lang} />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -156,6 +167,14 @@ const anchor = (wpId: string) => wpId.toLowerCase();
   .available {
     font-size: 0.9375rem;
     color: var(--muted-2);
+  }
+
+  .events {
+    background: var(--pale-sky);
+    scroll-margin-top: 0;
+  }
+  .events-inner {
+    padding-block: var(--section-space);
   }
 
   @media (max-width: 720px) {
